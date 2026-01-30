@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductDetailsScaffold extends StatefulWidget {
   final String title;
@@ -53,7 +54,7 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
 
   @override
   Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.of(context).padding.bottom;
+    final bottomInset = MediaQuery.of(context).padding.bottom-18.h;
     final media = MediaQuery.of(context);
     final screenWidth = media.size.width;
     // final bottomInset = media.padding.bottom;
@@ -69,7 +70,7 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
     if (isSmallPhone) {
       whiteTop = 120;
     } else if (isMediumPhone1) {
-      whiteTop = 70;
+      whiteTop = 100.h;
     } else if (isMediumPhone2) {
       whiteTop = 75;
     } else if (isLargePhone) {
@@ -85,7 +86,7 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
       body: Stack(
         children: [
           SizedBox(
-            height: 240,
+            height: 240.h,
             width: double.infinity,
             child: Image.asset(widget.headerImage, fit: BoxFit.cover),
           ),
@@ -113,9 +114,9 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
                     alignment: Alignment.topCenter,
                     child: Text(
                       widget.title,
-                      style: const TextStyle(
+                      style:  TextStyle(
                         color: Color(0xFFB9E97A),
-                        fontSize: 18,
+                        fontSize: 21.sp,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -127,8 +128,8 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
 
           Positioned(
             top: whiteTop,
-            left: 15,
-            right: 15,
+            left: 15.w,
+            right: 15.w,
             bottom: widget.bottomSheet != null ? 0 : 12,
             child: Container(
               decoration: const BoxDecoration(
@@ -184,14 +185,15 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
 
           if (widget.bottomSheet != null)
             Positioned(
+              // top: -12,
               left: 0,
               right: 0,
               bottom: 0,
               child: Container(
-                padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + bottomInset),
-                decoration: const BoxDecoration(
+                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, bottomInset),
+                decoration:  BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black12,

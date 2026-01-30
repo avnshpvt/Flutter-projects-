@@ -1,7 +1,9 @@
+import 'package:b2b_souq/gen/fonts.gen.dart';
 import 'package:b2b_souq/router.dart';
 import 'package:b2b_souq/views/tabs/cart/view/cart.dart';
 import 'package:b2b_souq/widgets/customepage2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
@@ -19,19 +21,19 @@ class ProductDetailsScreen extends StatelessWidget {
         'assets/png/beetroot3.png',
         'assets/png/beetroot4.png',
       ],
-      topRightAction: const CircleAvatar(
-        radius: 16,
+      topRightAction:  CircleAvatar(
+        radius: 16.r,
         backgroundColor: Colors.white,
-        child: Icon(Icons.favorite_border, size: 18, color: Color(0xFF1B6F6A)),
+        child: Icon(Icons.favorite_border, size: 18.sp, color: Color(0xFF1B6F6A)),
       ),
       bottomSheet: Row(
         children: [
           Container(
-            height: 48,
-            width: 48,
+            height: 48.h,
+            width: 48.w,
             decoration: BoxDecoration(
               border: Border.all(color: const Color(0xFF7E9896)),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(12.r),
             ),
             child: SvgPicture.asset(
               "assets/svg/compare.svg",
@@ -48,14 +50,14 @@ class ProductDetailsScreen extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFB47A64),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(10.r),
                 ),
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                padding:  EdgeInsets.symmetric(vertical: 14.h),
               ),
-              child: const Text(
+              child:  Text(
                 'PROCEED      ➝',
                 style: TextStyle(
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 15.sp,
                   color: Colors.white,
                 ),
               ),
@@ -68,8 +70,8 @@ class ProductDetailsScreen extends StatelessWidget {
         children: [
           Row(
             children: [
-              const CircleAvatar(
-                radius: 22,
+               CircleAvatar(
+                radius: 22.r,
                 backgroundImage: AssetImage('assets/png/beetroot1.png'),
               ),
               const SizedBox(width: 12),
@@ -77,27 +79,26 @@ class ProductDetailsScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                     Text(
                       'Beetroot',
                       style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 19.sp,
                         color: Color(0xFF1B6F6A),
                       ),
                     ),
                     Container(
-                      margin: const EdgeInsets.only(top: 4),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 3,
+                      margin:  EdgeInsets.only(top: 4.h),
+                      padding:  EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 3.h,
                       ),
                       decoration: BoxDecoration(
                         color: const Color(0xFFEAF7D8),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(12.r),
                       ),
-                      child: const Text(
+                      child:  Text(
                         'Vegetables',
-                        style: TextStyle(fontSize: 12),
+                        style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 10.sp),
                       ),
                     ),
                   ],
@@ -105,17 +106,17 @@ class ProductDetailsScreen extends StatelessWidget {
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
-                children: const [
+                children:  [
                   Text(
                     'BD: 14.000',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                    style: TextStyle(fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 19.sp),
                   ),
-                  Text('10 Kg', style: TextStyle(color: Color(0xFF6B8E8A))),
+                  Text('10 Kg', style: TextStyle(color: Color(0xFF6B8E8A),fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 15.sp)),
                 ],
               ),
             ],
           ),
-          const SizedBox(height: 10),
+           SizedBox(height: 10.h),
           Divider(
             color: Color(0xff5E7A7B).withValues(alpha: 0.2),
             thickness: 1,
@@ -123,19 +124,19 @@ class ProductDetailsScreen extends StatelessWidget {
             endIndent: 0,
           ),
           const SizedBox(height: 10),
-          const Text(
+           Text(
             'Product Highlights',
-            style: TextStyle(fontWeight: FontWeight.w700),
+            style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 14.sp),
           ),
-          const SizedBox(height: 8),
+           SizedBox(height: 8.h),
           _bullet('Farm fresh and cleaned'),
           _bullet('Ideal for salads, juices & curry bases'),
           _bullet('Sourced daily from local farms'),
 
           const SizedBox(height: 16),
-          const Text(
+           Text(
             'Packaging & Storage',
-            style: TextStyle(fontWeight: FontWeight.w700),
+            style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 14.sp),
           ),
           const SizedBox(height: 8),
           _bullet('Packed in breathable sacks'),
@@ -143,72 +144,73 @@ class ProductDetailsScreen extends StatelessWidget {
           _bullet('Shelf life: 4–5 days refrigerated'),
 
           const SizedBox(height: 16),
-          const Text(
+           Text(
             'Supplier Info',
-            style: TextStyle(fontWeight: FontWeight.w700),
+            style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 14.sp),
           ),
           const SizedBox(height: 8),
           Row(
             children: [
-              const CircleAvatar(
+               CircleAvatar(
+                radius: 22.r,
                 backgroundImage: AssetImage('assets/png/beetroot1.png'),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
+                  children:  [
                     Text(
                       'Al Zayani Farms',
                       style: TextStyle(
                         color: Color(0xFFB47A64),
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp
                       ),
                     ),
                     Text(
                       'Warehouse 18, Sitra Industrial Area,\nBlock 623, Road 410.',
-                      style: TextStyle(fontSize: 12, color: Color(0xFF6B8E8A)),
+                      style: TextStyle(fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 10.sp,color: Color(0xFF6B8E8A)),
                     ),
                   ],
                 ),
               ),
               Column(
-                children: const [
+                children:  [
                   Row(
                     children: [
                       Text(
                         '4.9',
-                        style: TextStyle(fontWeight: FontWeight.w700),
+                        style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 16.sp),
                       ),
                       SizedBox(width: 8),
                       Icon(Icons.star, color: Colors.amber, size: 16),
                     ],
                   ),
 
-                  Text('634 Reviews', style: TextStyle(fontSize: 11)),
+                  Text('634 Reviews', style: TextStyle(fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 10.sp)),
                 ],
               ),
             ],
           ),
 
-          const SizedBox(height: 16),
-          const Text(
+           SizedBox(height: 16.h),
+           Text(
             'Availability',
-            style: TextStyle(fontWeight: FontWeight.w700),
+            style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 14.sp),
           ),
           const SizedBox(height: 6),
-          const Text('• In Stock'),
+           Text('• In Stock',style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp),),
           const SizedBox(height: 4),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+               Text(
                 'Next Restock:',
-                style: TextStyle(color: Color(0xFF6B8E8A), fontSize: 12),
+                style: TextStyle(color: Color(0xFF6B8E8A), fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp),
               ),
-              const Text(
+               Text(
                 'Every morning by 6:00 AM',
-                style: TextStyle(color: Color(0xFF6B8E8A), fontSize: 12),
+                style: TextStyle(color: Color(0xFF6B8E8A), fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp),
               ),
             ],
           ),
@@ -244,17 +246,17 @@ class ProductDetailsScreen extends StatelessWidget {
                           color: const Color(0xFFB47A64),
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Text(
+                        child:  Text(
                           'Bulk Discount Offers',
                           style: TextStyle(
                             color: Colors.white,
-                            fontWeight: FontWeight.w600,
+                           fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 13.sp
                           ),
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                   SizedBox(height: 10.h),
                   const SavingRow('Onion', '30 Kg', 'BD 28.000'),
                   const SavingRow('Tomato', '30 Kg', 'BD 32.000'),
                   const SavingRow('Brinjal', '20 Kg', 'BD 24.000'),
@@ -272,10 +274,10 @@ class ProductDetailsScreen extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 6),
       child: Row(
         children: [
-          const Icon(Icons.circle, size: 6, color: Color(0xFF6B8E8A)),
+           Icon(Icons.circle, size: 6.sp, color: Color(0xFF6B8E8A)),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(text, style: const TextStyle(color: Color(0xFF6B8E8A))),
+            child: Text(text, style:  TextStyle(color: Color(0xFF6B8E8A),fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 12.sp)),
           ),
         ],
       ),

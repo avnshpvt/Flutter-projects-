@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StackedHeaderScaffold extends StatelessWidget {
   final String title;
@@ -39,7 +40,7 @@ class StackedHeaderScaffold extends StatelessWidget {
     if (isSmallPhone) {
       whiteTop = 120;
     } else if (isMediumPhone1) {
-      whiteTop = 70;
+      whiteTop = 100.h;
     } else if (isMediumPhone2) {
       whiteTop = 75;
     } else if (isLargePhone) {
@@ -54,10 +55,10 @@ class StackedHeaderScaffold extends StatelessWidget {
     final EdgeInsetsGeometry resolvedBodyPadding =
         bodyPadding ??
             EdgeInsets.fromLTRB(
-              16,
-              20,
-              16,
-              showBottomSheet ? 120 : 24,
+              16.w,
+              20.h,
+              16.w,
+              showBottomSheet ? 120.h : 24.h,
             );
 
     return Scaffold(
@@ -65,7 +66,7 @@ class StackedHeaderScaffold extends StatelessWidget {
       body: Stack(
         children: [
           SizedBox(
-            height: 240,
+            height: 240.h,
             width: double.infinity,
             child: Image.asset(
               headerImage,
@@ -74,7 +75,7 @@ class StackedHeaderScaffold extends StatelessWidget {
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 5),
+              padding:  EdgeInsets.symmetric(horizontal: 18.w, vertical: 5.w),
               child: Stack(
                 children: [
                   if (showBackButton)
@@ -87,6 +88,7 @@ class StackedHeaderScaffold extends StatelessWidget {
                           child: Icon(
                             Icons.arrow_back,
                             color: Color(0xff338286),
+                            
                           ),
                         ),
                       ),
@@ -95,9 +97,9 @@ class StackedHeaderScaffold extends StatelessWidget {
                     alignment: Alignment.topCenter,
                     child: Text(
                       title,
-                      style: const TextStyle(
+                      style:  TextStyle(
                         color: Color(0xFFB9E97A),
-                        fontSize: 20,
+                        fontSize: 21.sp,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -108,9 +110,9 @@ class StackedHeaderScaffold extends StatelessWidget {
           ),
           Positioned(
             top: whiteTop,
-            left: 12,
-            right: 12,
-            bottom: showBottomSheet ? 0 : 12,
+            left: 12.w,
+            right: 12.w,
+            bottom: showBottomSheet ? 0 : 12.h,
             child: Container(
               decoration: const BoxDecoration(
                 color: Colors.white,
@@ -131,10 +133,10 @@ class StackedHeaderScaffold extends StatelessWidget {
               bottom: 0,
               child: Container(
                 padding: EdgeInsets.fromLTRB(
-                  16,
-                  12,
-                  16,
-                  12 + bottomInset,
+                  16.w,
+                  12.h,
+                  16.w,
+                  12.h + bottomInset,
                 ),
                 decoration: const BoxDecoration(
                   color: Colors.white,

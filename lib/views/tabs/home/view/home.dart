@@ -215,10 +215,9 @@ class HomeScreen extends StatelessWidget {
                   child: Container(
                     decoration: BoxDecoration(
                       color: const Color(0xFFEAF7D8).withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(22),
+                      borderRadius: BorderRadius.circular(12.r),
                       border: Border.all(
                         color: const Color(0xFF7E9896),
-                        width: 1.2,
                       ),
                     ),
                     child: Column(
@@ -230,10 +229,10 @@ class HomeScreen extends StatelessWidget {
                             horizontal: 18.h,
                             vertical: 14.w,
                           ),
-                          decoration: const BoxDecoration(
+                          decoration:  BoxDecoration(
                             color: Color(0xFF688384),
                             borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(22),
+                              top: Radius.circular(10.r),
                             ),
                           ),
                           child: Text(
@@ -241,7 +240,7 @@ class HomeScreen extends StatelessWidget {
                             style: TextStyle(
                               fontFamily: FontFamily.poppins,
                               color: Colors.white,
-                              fontSize: 16.sp,
+                              fontSize: 14.sp,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -255,8 +254,8 @@ class HomeScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(30),
                                 child: Image.asset(
                                   'assets/png/6658 1.png',
-                                  height: 60,
-                                  width: 60,
+                                  height: 60.h,
+                                  width: 60.w,
                                   fit: BoxFit.cover,
                                 ),
                               ),
@@ -275,7 +274,7 @@ class HomeScreen extends StatelessWidget {
                                         color: Color(0xFF415E5C),
                                       ),
                                     ),
-                                    SizedBox(height: 4),
+                                    SizedBox(height: 4.h),
                                     Text(
                                       'Expiry in 2 Days',
                                       style: TextStyle(
@@ -313,7 +312,7 @@ class HomeScreen extends StatelessWidget {
                                     '50 Kg',
                                     style: TextStyle(
                                       fontFamily: FontFamily.poppins,
-                                      fontSize: 14,
+                                      fontSize: 14.sp,
                                       color: Color(0xFF6B8E8A),
                                     ),
                                   ),
@@ -330,12 +329,12 @@ class HomeScreen extends StatelessWidget {
                         ),
 
                         Container(
-                          height: 54.h,
-                          decoration: const BoxDecoration(
+                          height: 50.h,
+                          decoration:  BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.only(
-                              bottomLeft: Radius.circular(22),
-                              bottomRight: Radius.circular(22),
+                              bottomLeft: Radius.circular(12.r),
+                              bottomRight: Radius.circular(12.r),
                             ),
                           ),
                           child: Row(

@@ -1,6 +1,8 @@
+import 'package:b2b_souq/gen/fonts.gen.dart';
 import 'package:b2b_souq/router.dart';
 import 'package:flutter/material.dart';
 import 'package:b2b_souq/widgets/customepage1.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 // import 'package:get/get_connect/http/src/utils/utils.dart';
 
@@ -40,21 +42,21 @@ class _StorehistoryState extends State<Storehistory> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 6),
+             SizedBox(height: 6.h),
             _Tabs(selected: selectedTab, onChanged: onTabChange),
-            const SizedBox(height: 14),
+             SizedBox(height: 14.h),
             _SearchBar(onChanged: onSearch),
-            const SizedBox(height: 16),
+             SizedBox(height: 16.h),
             if (selectedTab == OrderStatus.all ||
                 selectedTab == OrderStatus.completed)
               if (matchesSearch('tomato potato al zayani'))
                 const _ProductOrderCard(),
-            const SizedBox(height: 14),
+             SizedBox(height: 14.h),
             if (selectedTab == OrderStatus.all ||
                 selectedTab == OrderStatus.ongoing)
               if (matchesSearch('ac maintenance coolfix'))
                 const _ServiceOrderCard(),
-            const SizedBox(height: 20),
+             SizedBox(height: 20.h),
           ],
         ),
       ),
@@ -71,7 +73,7 @@ class _Tabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 44,
+      height: 44.h,
       decoration: BoxDecoration(
         color: const Color(0xffF3F5F5),
         borderRadius: BorderRadius.circular(30),
@@ -126,7 +128,7 @@ class _TabItem extends StatelessWidget {
           child: Text(
             text,
             style: TextStyle(
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 12.sp,
               color: selected ? const Color(0xff245C4C) : Colors.black54,
             ),
           ),
@@ -144,36 +146,36 @@ class _SearchBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 46,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
+      height: 46.h,
+      padding:  EdgeInsets.symmetric(horizontal: 14.w,),
       decoration: BoxDecoration(
         color: const Color(0xffF6F8F8),
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
         children: [
-          const Icon(Icons.search, color: Colors.black45),
-          const SizedBox(width: 8),
+           Icon(Icons.search, color: Colors.black45),
+           SizedBox(width: 8.w),
           Expanded(
             child: TextField(
               onChanged: onChanged,
-              decoration: const InputDecoration(
+              decoration:  InputDecoration(
                 hintText: 'Search by Order ID, Product, or Supplier',
                 border: InputBorder.none,
-                hintStyle: TextStyle(color: Colors.black45, fontSize: 13),
+                hintStyle: TextStyle(color: Colors.black45, fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp),
               ),
             ),
           ),
-          const SizedBox(width: 12),
-          const VerticalDivider(width: 1),
-          const SizedBox(width: 12),
+           SizedBox(width: 12.w),
+           VerticalDivider(width: 1.w),
+           SizedBox(width: 12.w),
           GestureDetector(
             onTap: () {
               ScaffoldMessenger.of(
                 context,
               ).showSnackBar(const SnackBar(content: Text('Filter clicked')));
             },
-            child: const Icon(Icons.tune, size: 20),
+            child:  Icon(Icons.tune, size: 20.sp),
           ),
         ],
       ),
@@ -200,13 +202,13 @@ class _ProductOrderCard extends StatelessWidget {
               chipColor: Color(0xffE6F4F1),
               textColor: Color(0xff245C4C),
             ),
-            const SizedBox(height: 4),
-            const Text('Order Date: 12 Aug 2025'),
-            const SizedBox(height: 4),
-            const Text('Supplier: Al Zayani Farms - HIDD'),
-            const SizedBox(height: 14),
+             SizedBox(height: 4.h),
+             Text('Order Date: 12 Aug 2025',style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp),),
+             SizedBox(height: 4.h),
+             Text('Supplier: Al Zayani Farms - HIDD',style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp),),
+             SizedBox(height: 14.h),
             const DottedDivider(),
-            const SizedBox(height: 10),
+             SizedBox(height: 10.h),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -257,7 +259,7 @@ class _ServiceOrderCard extends StatelessWidget {
             textColor: Color(0xffB78B00),
           ),
           const SizedBox(height: 4),
-          const Text('Service Provider: CoolFix AC Services'),
+           Text('Service Provider: CoolFix AC Services',style: TextStyle(fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 11.sp),),
           const SizedBox(height: 10),
           const DottedDivider(),
           const SizedBox(height: 10),
@@ -272,16 +274,15 @@ class _ServiceOrderCard extends StatelessWidget {
               //     fit: BoxFit.cover,
               //   ),
               // ),
-              const SizedBox(width: 12),
-              const Expanded(
+               SizedBox(width: 12.w),
+               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'AC General Maintenance   (1 Unit)',
                       style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 14,
+                        fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 12.sp
                       ),
                     ),
                   ],
@@ -360,10 +361,10 @@ class _Card extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding:  EdgeInsets.all(16.sp),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(18.r),
         boxShadow: const [
           BoxShadow(
             color: Colors.black12,
@@ -397,18 +398,18 @@ class _HeaderRow extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style: const TextStyle(fontWeight: FontWeight.bold),
+            style:  TextStyle(fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 12.sp),
           ),
         ),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          padding:  EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
           decoration: BoxDecoration(
             color: chipColor,
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
             chipText,
-            style: TextStyle(color: textColor, fontWeight: FontWeight.w600),
+            style: TextStyle(color: textColor, fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 12.sp),
           ),
         ),
       ],
@@ -445,22 +446,21 @@ class _ActionsRow extends StatelessWidget {
           .map(
             (e) => Expanded(
               child: Container(
-                height: 30,
-                margin: const EdgeInsets.symmetric(horizontal: 4),
+                height: 30.h,
+                margin:  EdgeInsets.symmetric(horizontal: 4.w),
                 decoration: BoxDecoration(
                   border: Border.all(color: Colors.black12),
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(24.r),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(_iconForAction(e), size: 14, color: Colors.black54),
+                    Icon(_iconForAction(e), size: 14.sp, color: Colors.black54),
                     const SizedBox(width: 6),
                     Text(
                       e,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 10,
+                      style:  TextStyle(
+                        fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 10.sp
                       ),
                     ),
                   ],

@@ -28,10 +28,10 @@ class ProductCard extends StatelessWidget {
         children: [
           Container(
             margin: EdgeInsets.only(bottom: 70.h),
-            padding: const EdgeInsets.fromLTRB(8, 8, 8, 20),
+            padding:  EdgeInsets.fromLTRB(8.w, 8.h, 8.w, 20.h),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(28.r),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.05),
@@ -43,9 +43,9 @@ class ProductCard extends StatelessWidget {
             child: Column(
               children: [
                 if (isFavorite)
-                  const Align(
+                   Align(
                     alignment: Alignment.topRight,
-                    child: Icon(Icons.favorite_border, size: 20),
+                    child: Icon(Icons.favorite_border, size: 20.sp),
                   ),
                 if (!isFavorite) const SizedBox(height: 22),
                 Container(
@@ -58,7 +58,7 @@ class ProductCard extends StatelessWidget {
                     fit: BoxFit.cover,
                   ),
                 ),
-                const SizedBox(height: 5),
+                 SizedBox(height: 5.h),
                 Text(
                   name,
                   style: TextStyle(
@@ -77,7 +77,7 @@ class ProductCard extends StatelessWidget {
                     color: const Color(0xFF6B8E8A),
                   ),
                 ),
-                const SizedBox(height: 6),
+                 SizedBox(height: 6.h),
                 Text(
                   price,
                   style: TextStyle(

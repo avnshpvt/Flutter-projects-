@@ -1,5 +1,7 @@
+import 'package:b2b_souq/gen/fonts.gen.dart';
 import 'package:b2b_souq/widgets/customepage2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -13,7 +15,7 @@ class ProfileScreen extends StatelessWidget {
       headerImage: 'assets/png/pattern.png',
       images: const ['assets/png/restaurant (2).png'],
       topRightAction: CircleAvatar(
-        radius: 18,
+        radius: 18.r,
         backgroundColor: Colors.white,
         child: SvgPicture.asset(
           "assets/svg/edit (2).svg",
@@ -25,21 +27,21 @@ class ProfileScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           const SizedBox(height: 8),
-          const Text(
+           Text(
             'Al Noor Restaurant',
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 18.sp,
               fontWeight: FontWeight.w700,
               color: Color(0xFF1B6F6A),
             ),
           ),
 
-          const SizedBox(height: 16),
+           SizedBox(height: 16.h),
 
           Container(
             padding: const EdgeInsets.symmetric(vertical: 12),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(16.r),
               border: Border.all(color: const Color(0xFFE3EAE9)),
             ),
             child: Row(
@@ -62,37 +64,37 @@ class ProfileScreen extends StatelessWidget {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children:  [
                 Text(
                   'Account Details',
-                  style: TextStyle(fontWeight: FontWeight.w700),
+                  style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 14.sp),
                 ),
                 SizedBox(height: 12),
                 _KeyValue('Customer ID', 'ID569823'),
                 _KeyValue('Account Created', '08-04-2025, 11:43 PM'),
                 Divider(height: 28),
-                Text('Address', style: TextStyle(fontWeight: FontWeight.w700)),
+                Text('Address', style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 14.sp)),
                 SizedBox(height: 6),
                 Text(
                   'Al Noor Restaurant\nBlock 318, Hoora, Manama, Kingdom of Bahrain',
-                  style: TextStyle(color: Color(0xFF6B8E8A)),
+                  style: TextStyle(color: Color(0xFF6B8E8A),fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 12.sp),
                 ),
-                SizedBox(height: 10),
+                Divider(height: 20.h),
                 Text(
                   'Building 154, Road 70, Block 321, Gudaibiya,\nManama, Kingdom of Bahrain',
-                  style: TextStyle(color: Color(0xFF6B8E8A)),
+                  style: TextStyle(color: Color(0xFF6B8E8A),fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 12.sp),
                 ),
                 Divider(height: 28),
                 Text(
                   'Mobile number',
-                  style: TextStyle(fontWeight: FontWeight.w700),
+                  style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 14.sp),
                 ),
                 SizedBox(height: 6),
-                Text('+973 39687409'),
+                Text('+973 39687409',style: TextStyle(fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 12.sp),),
                 Divider(height: 28),
-                Text('Email Id', style: TextStyle(fontWeight: FontWeight.w700)),
+                Text('Email Id', style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 14.sp)),
                 SizedBox(height: 6),
-                Text('alnoor.restaurant@gmail.com'),
+                Text('alnoor.restaurant@gmail.com',style: TextStyle(fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 12.sp),),
 
                 Divider(height: 28),
                 Text('Delete Account', style: TextStyle(color: Colors.red)),
@@ -124,15 +126,15 @@ class _StatItem extends StatelessWidget {
         Text(
           value,
           style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
+             fontFamily: FontFamily.poppins ,fontSize: 14.sp,
+            fontWeight: FontWeight.w600,
             color: active ? const Color(0xFF1B6F6A) : Colors.black,
           ),
         ),
         const SizedBox(height: 4),
         Text(
           label,
-          style: const TextStyle(fontSize: 12, color: Color(0xFF6B8E8A)),
+          style:  TextStyle(fontSize: 12.sp, color: Color(0xFF6B8E8A),fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins),
         ),
       ],
     );
@@ -150,8 +152,8 @@ class _KeyValue extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(keyText, style: const TextStyle(color: Color(0xFF6B8E8A))),
-        Text(valueText),
+        Text(keyText, style:  TextStyle(color: Color(0xFF6B8E8A),fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp)),
+        Text(valueText,style: TextStyle(fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 12.sp),),
       ],
     );
   }

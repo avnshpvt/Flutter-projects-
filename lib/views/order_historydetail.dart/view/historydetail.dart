@@ -1,3 +1,4 @@
+import 'package:b2b_souq/gen/fonts.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:b2b_souq/widgets/customepage1.dart';
@@ -11,7 +12,7 @@ class OrderhistoryPage extends StatelessWidget {
     return StackedHeaderScaffold(
       title: 'Order Details',
       showBackButton: true,
-      bodyPadding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      bodyPadding:  EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
       headerImage: 'assets/png/pattern.png',
       body: SingleChildScrollView(
         child: Column(
@@ -29,8 +30,8 @@ class OrderhistoryPage extends StatelessWidget {
                 children: [
                   SizedBox(height: 40.h),
                   Container(
-                    width: 110,
-                    height: 110,
+                    width: 115.w,
+                    height: 115.h,
                     decoration: BoxDecoration(
                       color: const Color(0xffD5EEB2).withValues(alpha: 0.2),
                       shape: BoxShape.circle,
@@ -40,15 +41,16 @@ class OrderhistoryPage extends StatelessWidget {
                       fit: BoxFit.scaleDown,
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  const Text(
+                   SizedBox(height: 12.h),
+                   Text(
                     'Order #1688068',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                    style: TextStyle(fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 15.sp),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     '12 Aug 2025, 02:06 PM',
                     style: TextStyle(
+                      fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 12.sp,
                       color: Colors.black.withValues(alpha: 0.55),
                     ),
                   ),
@@ -119,9 +121,9 @@ class OrderhistoryPage extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                const Icon(
+                                 Icon(
                                   Icons.download_outlined,
-                                  size: 20,
+                                  size: 20.sp,
                                   color: Color(0xff245C4C),
                                 ),
                                 const SizedBox(width: 8),
@@ -130,6 +132,7 @@ class OrderhistoryPage extends StatelessWidget {
                                   style: TextStyle(
                                     fontWeight: FontWeight.w600,
                                     color: const Color(0xff245C4C),
+                                     fontFamily: FontFamily.poppins ,fontSize: 12.sp
                                   ),
                                 ),
                               ],
@@ -145,8 +148,8 @@ class OrderhistoryPage extends StatelessWidget {
                               children: [
                                 SvgPicture.asset(
                                   'assets/svg/repeat.svg',
-                                  width: 20,
-                                  height: 20,
+                                  width: 20.w,
+                                  height: 20.h,
                                   color: const Color(0xffC97B63),
                                 ),
                                 const SizedBox(width: 8),
@@ -155,6 +158,7 @@ class OrderhistoryPage extends StatelessWidget {
                                   style: TextStyle(
                                     fontWeight: FontWeight.w600,
                                     color: const Color(0xffC97B63),
+                                    fontFamily: FontFamily.poppins ,fontSize: 12.sp
                                   ),
                                 ),
                               ],
@@ -184,7 +188,7 @@ class _InfoRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 16, right: 16),
+      padding:  EdgeInsets.only(left: 16.w, right: 16.w),
       child: Row(
         crossAxisAlignment: alignTop
             ? CrossAxisAlignment.start
@@ -193,7 +197,7 @@ class _InfoRow extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: TextStyle(color: Colors.black.withValues(alpha: 0.6)),
+              style: TextStyle(color: Colors.black.withValues(alpha: 0.6),fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 12.sp),
             ),
           ),
           const SizedBox(width: 12),
@@ -201,7 +205,7 @@ class _InfoRow extends StatelessWidget {
             child: Text(
               value,
               textAlign: TextAlign.right,
-              style: const TextStyle(fontWeight: FontWeight.w600),
+              style:  TextStyle(fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 12.sp),
             ),
           ),
         ],
@@ -227,16 +231,16 @@ class _ProductRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(name, style: const TextStyle(fontWeight: FontWeight.w600)),
-                const SizedBox(height: 2),
+                Text(name, style:  TextStyle(fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 13.sp)),
+                 SizedBox(height: 2.h),
                 Text(
                   qty,
-                  style: TextStyle(color: Colors.black.withValues(alpha: 0.55)),
+                  style: TextStyle(color: Colors.black.withValues(alpha: 0.55),fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 12.sp),
                 ),
               ],
             ),
           ),
-          Text(price, style: const TextStyle(fontWeight: FontWeight.w600)),
+          Text(price, style:  TextStyle(fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 13.sp)),
         ],
       ),
     );
@@ -259,13 +263,15 @@ class _AmountRow extends StatelessWidget {
             label,
             style: TextStyle(
               fontWeight: highlight ? FontWeight.w600 : FontWeight.w400,
+              fontFamily: FontFamily.poppins ,fontSize: 12.sp
             ),
           ),
         ),
         Text(
           value,
           style: TextStyle(
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w600,
+           fontFamily: FontFamily.poppins,
             color: highlight ? const Color(0xff245C4C) : null,
             fontSize: highlight ? 20.sp : 12.sp,
           ),

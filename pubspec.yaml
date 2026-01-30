@@ -62,7 +62,6 @@ flutter:
   assets:
     - assets/png/
     - assets/fonts/
-    - assets/splash/
     - assets/svg/
 
   # An image asset can refer to one or more resolution-specific "variants", see
