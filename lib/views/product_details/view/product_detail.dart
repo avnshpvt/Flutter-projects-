@@ -1,9 +1,9 @@
-import 'package:b2b_souq/views/order_deatils/view/order_details.dart';
+import 'package:b2b_souq/router.dart';
 import 'package:b2b_souq/views/tabs/cart/view/cart.dart';
 import 'package:b2b_souq/widgets/customepage2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   const ProductDetailsScreen({super.key});
@@ -42,7 +42,8 @@ class ProductDetailsScreen extends StatelessWidget {
           Expanded(
             child: ElevatedButton(
               onPressed: () {
-                Get.to(() => const OrderDetailsScreen());
+                context.pushNamed(orderdetailsRoute);
+                
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFB47A64),

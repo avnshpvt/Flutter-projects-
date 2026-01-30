@@ -1,12 +1,12 @@
 import 'package:b2b_souq/gen/fonts.gen.dart';
-import 'package:b2b_souq/views/product_details/view/product_detail.dart';
-import 'package:b2b_souq/views/tabs/wishlist/view/wishlist.dart';
+import 'package:b2b_souq/router.dart';
 import 'package:b2b_souq/widgets/productcard.dart';
 import 'package:b2b_souq/widgets/rotatecatgory.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -122,7 +122,7 @@ class HomeScreen extends StatelessWidget {
                       if (index == 0) {
                         Get.toNamed('/meat');
                       } else if (index == 1) {
-                        Get.to(() => const WishlistScreen());
+                        context.pushNamed(favoriteRoute);
                       } else if (index == 2) {
                         Get.toNamed('/vegetables');
                       }
@@ -179,7 +179,7 @@ class HomeScreen extends StatelessWidget {
                           price: 'BD: 14.000',
                           isFavorite: true,
                           onTap: () {
-                            Get.to(() => const ProductDetailsScreen());
+                            context.pushNamed(productDetailsRoute);
                           },
                         ),
                         ProductCard(

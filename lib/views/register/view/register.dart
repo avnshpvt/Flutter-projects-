@@ -1,7 +1,9 @@
 import 'package:b2b_souq/gen/fonts.gen.dart';
+import 'package:b2b_souq/router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:go_router/go_router.dart';
 
 class RegisterScreen extends StatelessWidget {
   const RegisterScreen({super.key});
@@ -46,7 +48,7 @@ class RegisterScreen extends StatelessWidget {
                     constraints: BoxConstraints(
                       minHeight: MediaQuery.of(context).size.height * 0.65,
                     ),
-                    padding: EdgeInsets.fromLTRB(20.w, 60.h, 20.w, 24.h),
+                    padding: EdgeInsets.fromLTRB(32.w, 60.h, 32.w, 24.h),
                     decoration: const BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.vertical(
@@ -94,7 +96,7 @@ class RegisterScreen extends StatelessWidget {
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: const Color(0xFFB9775A),
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(8),
+                                  borderRadius: BorderRadius.circular(5),
                                 ),
                               ),
                               onPressed: () {},
@@ -125,13 +127,18 @@ class RegisterScreen extends StatelessWidget {
                                   fontSize: 11.sp,
                                 ),
                               ),
-                              Text(
-                                "Login",
-                                style: TextStyle(
-                                  fontSize: 11.sp,
-                                  color: Color(0xFFB9775A),
-                                  fontWeight: FontWeight.w600,
-                                  fontFamily: FontFamily.poppins,
+                              InkWell(
+                                onTap: () {
+                                  context.goNamed(loginRoute);
+                                },
+                                child: Text(
+                                  "Login",
+                                  style: TextStyle(
+                                    fontSize: 11.sp,
+                                    color: Color(0xFFB9775A),
+                                    fontWeight: FontWeight.w600,
+                                    fontFamily: FontFamily.poppins,
+                                  ),
                                 ),
                               ),
                             ],
@@ -212,13 +219,13 @@ class _InputField extends StatelessWidget {
               horizontal: 12,
               vertical: 14,
             ),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(6)),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(5)),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(5),
               borderSide: const BorderSide(color: Colors.black12),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(5),
               borderSide: const BorderSide(color: Colors.black26),
             ),
           ),

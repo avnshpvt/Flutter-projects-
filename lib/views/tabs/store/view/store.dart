@@ -1,6 +1,7 @@
-import 'package:b2b_souq/views/order_historydetail.dart/view/historydetail.dart';
+import 'package:b2b_souq/router.dart';
 import 'package:flutter/material.dart';
 import 'package:b2b_souq/widgets/customepage1.dart';
+import 'package:go_router/go_router.dart';
 // import 'package:get/get_connect/http/src/utils/utils.dart';
 
 enum OrderStatus { all, ongoing, completed, cancelled }
@@ -187,10 +188,7 @@ class _ProductOrderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.push(
-  context,
-  MaterialPageRoute(builder: (_) => const OrderDetailPage()),
-);
+        context.pushNamed(orderhistoryRoute);
       },
       child: _Card(
         child: Column(

@@ -1,8 +1,8 @@
-import 'package:b2b_souq/views/order_successful/view/order_successful.dart';
+import 'package:b2b_souq/router.dart';
 import 'package:b2b_souq/widgets/customepage2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class OrderDetailsScreen extends StatelessWidget {
   const OrderDetailsScreen({super.key});
@@ -40,7 +40,7 @@ class OrderDetailsScreen extends StatelessWidget {
           Expanded(
             child: ElevatedButton(
               onPressed: () {
-                 Get.to(() => const OrderSuccessScreen());
+                context.pushNamed(ordersuccessfulRoute);
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFFB47A64),

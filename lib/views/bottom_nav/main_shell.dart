@@ -8,14 +8,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class MainShell extends StatefulWidget {
-  const MainShell({super.key});
+  final int initialIndex;
+
+  const MainShell({
+    super.key,
+    this.initialIndex = 0,
+  });
 
   @override
   State<MainShell> createState() => _MainShellState();
 }
 
 class _MainShellState extends State<MainShell> {
-  int currentIndex = 0;
+  late int currentIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    currentIndex = widget.initialIndex;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +41,6 @@ class _MainShellState extends State<MainShell> {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7F7),
       body: pages[currentIndex],
-
       bottomSheet: Container(
         width: double.infinity,
         padding: EdgeInsets.fromLTRB(0, 10.h, 0, 20.h),
@@ -44,7 +54,6 @@ class _MainShellState extends State<MainShell> {
             BoxShadow(
               color: Color(0x33000000),
               blurRadius: 5,
-              offset: Offset(0, 0),
             ),
           ],
         ),

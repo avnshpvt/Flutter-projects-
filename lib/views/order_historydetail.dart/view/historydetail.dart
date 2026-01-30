@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:b2b_souq/widgets/customepage1.dart';
 import 'package:flutter_svg/svg.dart';
 
-class OrderDetailPage extends StatelessWidget {
-  const OrderDetailPage({super.key});
+class OrderhistoryPage extends StatelessWidget {
+  const OrderhistoryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
