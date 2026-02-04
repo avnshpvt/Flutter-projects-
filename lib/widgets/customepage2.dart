@@ -55,7 +55,7 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
 
   @override
   Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.of(context).padding.bottom-18.h;
+    final bottomInset = MediaQuery.of(context).viewInsets;
     final media = MediaQuery.of(context);
     final screenWidth = media.size.width;
     // final bottomInset = media.padding.bottom;
@@ -75,7 +75,7 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
     } else if (isMediumPhone2) {
       whiteTop = 75;
     } else if (isLargePhone) {
-      whiteTop = 90;
+      whiteTop = 100;
     } else if (isExtraLargePhone) {
       whiteTop = 95;
     } else {
@@ -87,7 +87,7 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
       body: Stack(
         children: [
           SizedBox(
-            height: 240.h,
+            height: 220.h,
             width: double.infinity,
             child: Image.asset(widget.headerImage, fit: BoxFit.cover),
           ),
@@ -115,11 +115,11 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
                     alignment: Alignment.topCenter,
                     child: Text(
                       widget.title,
-                      style:  TextStyle(
+                      style: TextStyle(
                         color: Color(0xFFB9E97A),
                         fontSize: 18.sp,
                         fontWeight: FontWeight.w600,
-                        fontFamily: FontFamily.poppins
+                        fontFamily: FontFamily.poppins,
                       ),
                     ),
                   ),
@@ -192,10 +192,17 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
               right: 0,
               bottom: 0,
               child: Container(
-                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, bottomInset),
-                decoration:  BoxDecoration(
+                padding: EdgeInsets.fromLTRB(
+                  16.w,
+                  12.h,
+                  16.w,
+                  bottomInset.bottom + 12.h,
+                ),
+                decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(20.r),
+                  ),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black12,

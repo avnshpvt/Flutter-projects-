@@ -10,10 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class MainShell extends StatefulWidget {
   final int initialIndex;
 
-  const MainShell({
-    super.key,
-    this.initialIndex = 0,
-  });
+  const MainShell({super.key, this.initialIndex = 0});
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -30,6 +27,7 @@ class _MainShellState extends State<MainShell> {
 
   @override
   Widget build(BuildContext context) {
+    final bottomInset = MediaQuery.of(context).viewInsets;
     final pages = [
       HomeScreen(),
       CartScreen(),
@@ -43,19 +41,14 @@ class _MainShellState extends State<MainShell> {
       body: pages[currentIndex],
       bottomSheet: Container(
         width: double.infinity,
-        padding: EdgeInsets.fromLTRB(0, 10.h, 0, 20.h),
-        decoration: const BoxDecoration(
+        padding: EdgeInsets.fromLTRB(0, 10.h, 0, bottomInset.bottom + 12.h),
+        decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(22),
-            topRight: Radius.circular(22),
+            topLeft: Radius.circular(22.r),
+            topRight: Radius.circular(22.r),
           ),
-          boxShadow: [
-            BoxShadow(
-              color: Color(0x33000000),
-              blurRadius: 5,
-            ),
-          ],
+          boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 5)],
         ),
         child: PillBottomNav(
           activeIndex: currentIndex,

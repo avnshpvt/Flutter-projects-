@@ -165,7 +165,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 SizedBox(
-                  height: 272.h,
+                  height: 220.h,
                   child: PageView.builder(
                     controller: PageController(viewportFraction: 0.37),
                     itemCount: 4,
@@ -174,6 +174,7 @@ class HomeScreen extends StatelessWidget {
                     itemBuilder: (context, index) {
                       final items = [
                         ProductCard(
+                          layout: ProductCardLayout.carousel,
                           name: 'Beetroot',
                           qty: '10 Kg',
                           price: 'BD: 14.000',
@@ -183,23 +184,27 @@ class HomeScreen extends StatelessWidget {
                           },
                         ),
                         ProductCard(
+                          layout: ProductCardLayout.carousel,
                           name: 'Avocado',
                           qty: '20 Kg',
                           price: 'BD: 20.000',
                           isFavorite: true,
                         ),
                         ProductCard(
+                          layout: ProductCardLayout.carousel,
                           name: 'Beef',
                           qty: '50 Kg',
                           price: 'BD: 100.000',
                           isFavorite: true,
                         ),
                         ProductCard(
+                          layout: ProductCardLayout.carousel,
                           name: 'Kitchen Item',
                           qty: '10 Kg',
                           price: 'BD: 20.000',
                           isFavorite: true,
                         ),
+                        
                       ];
 
                       return Padding(
@@ -209,6 +214,7 @@ class HomeScreen extends StatelessWidget {
                     },
                   ),
                 ),
+                SizedBox(height: 15.h),
 
                 Padding(
                   padding: EdgeInsets.only(right: 12.w),
@@ -216,9 +222,7 @@ class HomeScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: const Color(0xFFEAF7D8).withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(
-                        color: const Color(0xFF7E9896),
-                      ),
+                      border: Border.all(color: const Color(0xFF7E9896)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -229,7 +233,7 @@ class HomeScreen extends StatelessWidget {
                             horizontal: 18.h,
                             vertical: 14.w,
                           ),
-                          decoration:  BoxDecoration(
+                          decoration: BoxDecoration(
                             color: Color(0xFF688384),
                             borderRadius: BorderRadius.vertical(
                               top: Radius.circular(10.r),
@@ -330,7 +334,7 @@ class HomeScreen extends StatelessWidget {
 
                         Container(
                           height: 50.h,
-                          decoration:  BoxDecoration(
+                          decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.only(
                               bottomLeft: Radius.circular(12.r),

@@ -28,7 +28,7 @@ class StackedHeaderScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
     final screenWidth = media.size.width;
-    final bottomInset = media.padding.bottom-18.h;
+    final bottomInset = MediaQuery.of(context).viewInsets;
 
     final isSmallPhone = screenWidth < 360;
     final isMediumPhone1 = screenWidth >= 360 && screenWidth < 400;
@@ -45,7 +45,7 @@ class StackedHeaderScaffold extends StatelessWidget {
     } else if (isMediumPhone2) {
       whiteTop = 75;
     } else if (isLargePhone) {
-      whiteTop = 90;
+      whiteTop = 100;
     } else if (isExtraLargePhone) {
       whiteTop = 95;
     } else {
@@ -55,28 +55,20 @@ class StackedHeaderScaffold extends StatelessWidget {
     /// DEFAULT padding (used everywhere unless overridden)
     final EdgeInsetsGeometry resolvedBodyPadding =
         bodyPadding ??
-            EdgeInsets.fromLTRB(
-              16.w,
-              20.h,
-              16.w,
-              showBottomSheet ? 120.h : 24.h,
-            );
+        EdgeInsets.fromLTRB(16.w, 20.h, 16.w, showBottomSheet ? 120.h : 24.h);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7F7),
       body: Stack(
         children: [
           SizedBox(
-            height: 240.h,
+            height: 220.h,
             width: double.infinity,
-            child: Image.asset(
-              headerImage,
-              fit: BoxFit.cover,
-            ),
+            child: Image.asset(headerImage, fit: BoxFit.cover),
           ),
           SafeArea(
             child: Padding(
-              padding:  EdgeInsets.symmetric(horizontal: 18.w, vertical: 5.w),
+              padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 5.w),
               child: Stack(
                 children: [
                   if (showBackButton)
@@ -89,7 +81,6 @@ class StackedHeaderScaffold extends StatelessWidget {
                           child: Icon(
                             Icons.arrow_back,
                             color: Color(0xff338286),
-                            
                           ),
                         ),
                       ),
@@ -98,11 +89,11 @@ class StackedHeaderScaffold extends StatelessWidget {
                     alignment: Alignment.topCenter,
                     child: Text(
                       title,
-                      style:  TextStyle(
+                      style: TextStyle(
                         color: Color(0xFFB9E97A),
                         fontSize: 18.sp,
                         fontWeight: FontWeight.w600,
-                        fontFamily: FontFamily.poppins
+                        fontFamily: FontFamily.poppins,
                       ),
                     ),
                   ),
@@ -118,9 +109,7 @@ class StackedHeaderScaffold extends StatelessWidget {
             child: Container(
               decoration: const BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(20),
-                ),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
               ),
               child: SingleChildScrollView(
                 padding: resolvedBodyPadding,
@@ -134,12 +123,15 @@ class StackedHeaderScaffold extends StatelessWidget {
               right: 0,
               bottom: 0,
               child: Container(
-                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, bottomInset),
+                padding: EdgeInsets.fromLTRB(
+                  16.w,
+                  12.h,
+                  16.w,
+                  bottomInset.bottom + 12.h,
+                ),
                 decoration: const BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(20),
-                  ),
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black12,

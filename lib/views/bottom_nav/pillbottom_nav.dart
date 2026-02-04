@@ -94,8 +94,8 @@ class _NavItem extends StatelessWidget {
             child: Center(
               child: SvgPicture.asset(
                 svg,
-                height: 22,
-                width: 22,
+                height: 22.h,
+                width: 22.h,
                 fit: BoxFit.scaleDown,
                 colorFilter: ColorFilter.mode(
                   isActive ? Colors.white : const Color(0xFF6F8F91),
@@ -106,20 +106,17 @@ class _NavItem extends StatelessWidget {
           ),
           if (badge != null)
             Positioned(
-              top: -4,
-              right: -4,
+              top: 10.h,
+              right: 5.w,
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 3.h),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF4C430),
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Text(
                   badge!,
-                  style: const TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: TextStyle(fontSize: 8.sp, fontWeight: FontWeight.w500),
                 ),
               ),
             ),
