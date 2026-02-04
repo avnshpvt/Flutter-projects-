@@ -1,0 +1,8 @@
+package_rename_config:
+  android:
+    app_name: "B2B SOUQ"
+    package_name: "com.diode.b2b.souq"
+  ios:
+    app_name: "B2B SOUQ"
+    package_name: "com.diode.b2b.souq"
+    bundle_name: "B2B SOUQ"
