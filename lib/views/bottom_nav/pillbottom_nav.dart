@@ -1,3 +1,4 @@
+import 'package:b2b_souq/gen/fonts.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -111,12 +112,17 @@ class _NavItem extends StatelessWidget {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 3.h),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF4C430),
+                  color: const Color(0xFFF8D58C),
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Text(
                   badge!,
-                  style: TextStyle(fontSize: 8.sp, fontWeight: FontWeight.w500),
+                  style: TextStyle(
+                    fontSize: 9.sp,
+                    fontWeight: FontWeight.w500,
+                    fontFamily: FontFamily.poppins,
+                    color: const Color(0xFFBA8674),
+                  ),
                 ),
               ),
             ),
