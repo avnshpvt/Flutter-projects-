@@ -46,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   padding: EdgeInsets.only(
                     left: 12.w,
                     right: 12.w,
-                    bottom: isKeyboardVisible ? 65.h : 0,
+                    bottom: isKeyboardVisible ? 95.h : 0,
                   ),
                   child: Container(
                     width: double.infinity,

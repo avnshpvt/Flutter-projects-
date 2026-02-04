@@ -1,6 +1,8 @@
+import 'package:b2b_souq/gen/fonts.gen.dart';
 import 'package:b2b_souq/router.dart';
 import 'package:b2b_souq/widgets/customepage1.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
@@ -15,35 +17,32 @@ class OrderSuccessScreen extends StatelessWidget {
       showBackButton: true,
       showBottomSheet: true,
 
-      bottomSheet: SizedBox(
-        width: double.infinity,
-        child: ElevatedButton(
-          onPressed: () {
-            context.goNamed(homeRoute);
-          },
-          style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFB47A64),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-            padding: const EdgeInsets.symmetric(vertical: 16),
+      bottomSheet: ElevatedButton(
+        onPressed: () {
+          context.goNamed(homeRoute);
+        },
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFFB47A64),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14.r),
           ),
-          child: const Text(
-            'DONE',
-            style: TextStyle(fontWeight: FontWeight.w700, color: Colors.white),
-          ),
+          padding:  EdgeInsets.symmetric(vertical: 16.h),
+        ),
+        child:  Text(
+          'DONE',
+          style: TextStyle(fontWeight: FontWeight.w600, color: Colors.white,fontFamily: FontFamily.poppins,fontSize: 16.sp),
         ),
       ),
 
       body: Column(
         children: [
-          const SizedBox(height: 30),
+           SizedBox(height: 30.h),
 
           Column(
             children: [
               Container(
-                height: 100,
-                width: 100,
+                height: 115.h,
+                width: 115.w,
                 decoration: const BoxDecoration(
                   color: Color(0xFFF1F7E8),
                   shape: BoxShape.circle,
@@ -51,115 +50,119 @@ class OrderSuccessScreen extends StatelessWidget {
                 child: SvgPicture.asset(
                   "assets/svg/truck.svg",
                   fit: BoxFit.scaleDown,
+
                 ),
               ),
 
-              const SizedBox(height: 14),
+               SizedBox(height: 14.h),
 
-              const Text(
+               Text(
                 'Thank you,\nAl Noor Restaurant',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontWeight: FontWeight.w700,
+                  fontSize: 16.sp,
+                  fontFamily: FontFamily.poppins,
+                  fontWeight: FontWeight.w500,
                   color: Color(0xFF1B6F6A),
                 ),
               ),
 
-              const SizedBox(height: 6),
+               SizedBox(height: 6.h),
 
-              const Text(
+               Text(
                 'Your order is on the way.',
-                style: TextStyle(color: Color(0xFF6B8E8A)),
+                style: TextStyle(color: Color(0xFF6B8E8A),fontFamily: FontFamily.poppins,fontSize: 14.sp,fontWeight: FontWeight.w500),
               ),
 
-              const SizedBox(height: 20),
+               SizedBox(height: 20.h),
 
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(16),
+                padding:  EdgeInsets.all(16.sp),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(16.r),
                   border: Border.all(color: const Color(0xFFE3EAE9)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                     Text(
                       'Order Summary',
-                      style: TextStyle(fontWeight: FontWeight.w700),
+                      style: TextStyle(fontWeight: FontWeight.w500,fontFamily: FontFamily.poppins,fontSize: 14.sp),
                     ),
 
-                    const SizedBox(height: 12),
+                     SizedBox(height: 12.h),
 
                     _row('Order ID:', '#RQ4125'),
                     _row('Order Date and Time:', '02-08-2025, 11:43 PM'),
 
-                    const Divider(height: 28),
+                     Divider(height: 28.h),
 
-                    const Text(
+                     Text(
                       'Delivering to:',
-                      style: TextStyle(fontWeight: FontWeight.w600),
+                      style: TextStyle(fontWeight: FontWeight.w500,fontFamily: FontFamily.poppins,fontSize: 14.sp),
                     ),
 
-                    const SizedBox(height: 6),
 
-                    const Text(
+                     Text(
                       'Al Noor Restaurant\n'
                       'Block 318, Hoora, Manama,\n'
                       'Kingdom of Bahrain',
-                      style: TextStyle(fontSize: 12, color: Color(0xFF6B8E8A)),
+                      style: TextStyle(fontSize: 12.sp, color: Color(0xFF6B8E8A),fontFamily: FontFamily.poppins,fontWeight: FontWeight.w400),
                     ),
 
-                    const Divider(height: 28),
+                     Divider(height: 28.h),
 
-                    const Text(
+                     Text(
                       'Payment Method:',
-                      style: TextStyle(fontWeight: FontWeight.w600),
+                      style: TextStyle(fontWeight: FontWeight.w500,fontFamily: FontFamily.poppins,fontSize: 14.sp),
                     ),
 
                     const SizedBox(height: 6),
 
                     Row(
-                      children: const [
-                        Icon(Icons.payments_outlined, size: 16),
+                      children:  [
+                        Icon(Icons.payments_outlined, size: 16.sp),
                         SizedBox(width: 6),
                         Text(
                           'Cash on Delivery (COD)',
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 12.sp,
                             color: Color(0xFF6B8E8A),
+                            fontFamily: FontFamily.poppins,fontWeight: FontWeight.w400
                           ),
                         ),
                       ],
                     ),
 
-                    const Divider(height: 28),
+                     Divider(height: 28.h),
 
-                    const Text(
+                     Text(
                       'Order Info',
-                      style: TextStyle(fontWeight: FontWeight.w700),
+                      style: TextStyle(fontWeight: FontWeight.w500,fontFamily: FontFamily.poppins,fontSize: 14.sp),
                     ),
 
-                    const SizedBox(height: 10),
+                     SizedBox(height: 10.h),
 
                     _priceRow('Sub total:', 'BD: 26.000'),
-                    const SizedBox(height: 6),
+                     SizedBox(height: 6),
                     _priceRow('Shipping Cost:', 'BD: 2.000'),
 
-                    const Divider(height: 24),
+                     Divider(height: 24.h),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: const [
+                      children:  [
                         Text(
                           'Total:',
-                          style: TextStyle(fontWeight: FontWeight.w700),
+                          style: TextStyle(fontWeight: FontWeight.w500,fontFamily: FontFamily.poppins,fontSize: 12.sp,),
                         ),
                         Text(
                           'BD: 28.000',
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
-                            fontSize: 22,
+                            fontSize: 24.sp,
+                            fontFamily: FontFamily.poppins,
                           ),
                         ),
                       ],
@@ -168,7 +171,7 @@ class OrderSuccessScreen extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 18),
+               SizedBox(height: 18.h),
 
               Row(
                 children: [
@@ -220,11 +223,11 @@ class OrderSuccessScreen extends StatelessWidget {
         children: [
           Text(
             left,
-            style: const TextStyle(fontSize: 12, color: Color(0xFF6B8E8A)),
+            style:  TextStyle(fontSize: 12.sp, color: Color(0xFF6B8E8A),fontFamily: FontFamily.poppins,fontWeight: FontWeight.w500),
           ),
           Text(
             right,
-            style: const TextStyle(fontSize: 12, color: Color(0xFF6B8E8A)),
+            style:  TextStyle(fontSize: 12.sp, color: Color(0xFF6B8E8A),fontFamily: FontFamily.poppins,fontWeight: FontWeight.w400),
           ),
         ],
       ),
@@ -237,11 +240,11 @@ class OrderSuccessScreen extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 12, color: Color(0xFF6B8E8A)),
+          style:  TextStyle(fontSize: 12.sp, color: Color(0xFF6B8E8A),fontFamily: FontFamily.poppins,fontWeight: FontWeight.w500),
         ),
         Text(
           value,
-          style: const TextStyle(fontSize: 12, color: Color(0xFF6B8E8A)),
+          style:  TextStyle(fontSize: 12.sp, color: Color(0xFF6B8E8A),fontFamily: FontFamily.poppins,fontWeight: FontWeight.w400),
         ),
       ],
     );

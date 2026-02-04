@@ -41,7 +41,7 @@ class RegisterScreen extends StatelessWidget {
                   padding: EdgeInsets.only(
                     left: 12.w,
                     right: 12.w,
-                    bottom: isKeyboardVisible ? 150.h : 0,
+                    bottom: isKeyboardVisible ? 180.h : 0,
                   ),
                   child: Container(
                     width: double.infinity,
@@ -115,7 +115,7 @@ class RegisterScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 20),
+                           SizedBox(height: 10.h),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -141,6 +141,9 @@ class RegisterScreen extends StatelessWidget {
                                   ),
                                 ),
                               ),
+                              SizedBox(
+                            height: MediaQuery.of(context).viewPadding.bottom+8,
+                          ),
                             ],
                           ),
                         ],

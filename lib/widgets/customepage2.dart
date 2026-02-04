@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:b2b_souq/gen/fonts.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -116,8 +117,9 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
                       widget.title,
                       style:  TextStyle(
                         color: Color(0xFFB9E97A),
-                        fontSize: 21.sp,
+                        fontSize: 18.sp,
                         fontWeight: FontWeight.w600,
+                        fontFamily: FontFamily.poppins
                       ),
                     ),
                   ),
