@@ -1,8 +1,10 @@
+import 'package:b2b_souq/controllers/global_controller.dart';
 import 'package:b2b_souq/gen/fonts.gen.dart';
 import 'package:b2b_souq/widgets/customepage2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -27,12 +29,32 @@ class ProfileScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           const SizedBox(height: 8),
-          Text(
-            'Al Noor Restaurant',
-            style: TextStyle(
-              fontSize: 18.sp,
-              fontWeight: FontWeight.w700,
-              color: Color(0xFF1B6F6A),
+          SizedBox(
+            width: double.infinity,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Text(
+                  'Al Noor Restaurant',
+                  style: TextStyle(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF3CAAAE),
+                  ),
+                ),
+                Positioned(
+                  right: 0,
+                  child: SvgPicture.asset(
+                    'assets/svg/edit (2).svg',
+                    height: 18.h,
+                    width: 18.w,
+                    colorFilter: ColorFilter.mode(
+                      Color(0xFFBA8674),
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
 
@@ -80,13 +102,40 @@ class ProfileScreen extends StatelessWidget {
                 _KeyValue('Customer ID', 'ID569823'),
                 _KeyValue('Account Created', '08-04-2025, 11:43 PM'),
                 Divider(height: 28.h),
-                Text(
-                  'Address',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontFamily: FontFamily.poppins,
-                    fontSize: 14.sp,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Address',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontFamily: FontFamily.poppins,
+                        fontSize: 14.sp,
+                      ),
+                    ),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEAF7D8),
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(
+                          color: const Color(0xFF688384).withValues(alpha: 0.5),
+                        ),
+                      ),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 2.h,
+                      ),
+                      child: Text(
+                        "Primary",
+                        style: TextStyle(
+                          fontSize: 8.sp,
+                          color: const Color(0xFF5E7A7B),
+                          fontWeight: FontWeight.w500,
+                          fontFamily: FontFamily.poppins,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
                 SizedBox(height: 6.h),
                 Text(
@@ -108,7 +157,24 @@ class ProfileScreen extends StatelessWidget {
                     fontSize: 12.sp,
                   ),
                 ),
-                Divider(height: 28.h),
+                SizedBox(
+                  height: 25.h,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Divider(),
+                      Positioned(
+                        right: 0,
+                        child: SvgPicture.asset(
+                          'assets/svg/add.svg',
+                          height: 24.h,
+                          width: 24.w,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
                 Text(
                   'Mobile number',
                   style: TextStyle(
@@ -146,7 +212,87 @@ class ProfileScreen extends StatelessWidget {
                 ),
 
                 Divider(height: 28.h),
-                Text('Delete Account', style: TextStyle(color: Colors.red)),
+                GestureDetector(
+                  onTap: () {
+                    Get.defaultDialog(
+                      title: "Logout",
+                      titleStyle: TextStyle(
+                        fontFamily: FontFamily.poppins,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF344D9E),
+                      ),
+                      content: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: const [
+                          Center(
+                            child: Text(
+                              "Are you sure you want to log out?",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: FontFamily.poppins,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
+                                color: Color(0xFF6271A1),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      actions: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            TextButton(
+                              onPressed: () => Get.back(),
+                              style: TextButton.styleFrom(
+                                backgroundColor: const Color(0xff344D9E),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              child: const Text(
+                                "No",
+                                style: TextStyle(color: Colors.white),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            TextButton(
+                              onPressed: () {
+                                globalController.logout(context);
+                                Get.back();
+                              },
+                              child: const Text(
+                                "Yes",
+                                style: TextStyle(color: Color(0xff344D9E)),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    );
+                  },
+                  child: Row(
+                    children: [
+                      SvgPicture.asset(
+                        'assets/svg/logout (2).svg',
+                        height: 18.h,
+                        width: 18.w,
+                      ),
+                      SizedBox(width: 16.w),
+                      Text(
+                        'Logout',
+                        style: TextStyle(
+                          color: Color(0xff445C5D),
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w500,
+                          fontFamily: FontFamily.poppins,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),

@@ -1,9 +1,12 @@
+import 'package:b2b_souq/controllers/global_controller.dart';
 import 'package:b2b_souq/router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
+bool _navigated = false;
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -15,6 +18,8 @@ class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _fade;
+
+    final global = Get.find<GlobalController>();
 
   @override
   void initState() {
@@ -32,9 +37,22 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller.forward();
 
-    Future.delayed(const Duration(seconds: 3), () {
+     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (_navigated) return;
+      _navigated = true;
+
+      await global.checkLoginStatus();
+      await Future.delayed(const Duration(seconds: 3));
+
       if (!mounted) return;
-      context.goNamed(loginRoute);
+
+      if (global.isLoggedIn) {
+        context.goNamed(navigationRoute);
+        // Get.offAll(() => const NavigationScreen());
+      } else {
+        context.goNamed(loginRoute);
+        // Get.offAll(() => const LoginScreen());
+      }
     });
   }
 

@@ -1,8 +1,11 @@
 import 'package:b2b_souq/gen/fonts.gen.dart';
 import 'package:b2b_souq/router.dart';
+import 'package:b2b_souq/views/login/controller/logincontroller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -13,6 +16,14 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  late final LoginController controller;
+
+  @override
+  void initState() {
+    super.initState();
+     controller = Get.find<LoginController>();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -79,16 +90,31 @@ class _LoginScreenState extends State<LoginScreen> {
                           const SizedBox(height: 24),
                           _InputField(
                             label: 'Email / Mobile',
-                            initialValue: 'alnoor.restaurant@gmail.com',
+                            controller: controller.emailController,
                             obscure: false,
                           ),
                           const SizedBox(height: 14),
                           _InputField(
                             label: 'Password',
-                            initialValue: 'password',
+                            controller: controller.passwordController,
                             obscure: true,
                           ),
                           const SizedBox(height: 12),
+                          Obx(() {
+                            if (controller.errorMessage.value.isEmpty) {
+                              return const SizedBox.shrink();
+                            }
+                            return Padding(
+                              padding: const EdgeInsets.only(top: 8),
+                              child: Text(
+                                controller.errorMessage.value,
+                                style: TextStyle(
+                                  color: Colors.red,
+                                  fontSize: 12.sp,
+                                ),
+                              ),
+                            );
+                          }),
                           Row(
                             children: [
                               Checkbox(
@@ -118,34 +144,59 @@ class _LoginScreenState extends State<LoginScreen> {
                             ],
                           ),
                           const SizedBox(height: 20),
-                          SizedBox(
-                            width: double.infinity,
-                            height: 48,
-                            child: ElevatedButton.icon(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Color(0xFFB9775A),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(5),
+                          Obx(() {
+                            return SizedBox(
+                              width: double.infinity,
+                              height: 48,
+                              child: ElevatedButton.icon(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Color(0xFFB9775A),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                ),
+                                onPressed: controller.isLoading.value
+                                    ? null
+                                    : () async {
+                                        await controller.login();
+
+                                        if (controller
+                                                .loginData
+                                                .value
+                                                ?.status ==
+                                            true) {
+                                          context.goNamed(navigationRoute);
+                                        }
+                                      },
+                                icon: controller.isLoading.value
+                                    ? SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          color: Colors.white,
+                                        ),
+                                      )
+                                    : SvgPicture.asset(
+                                        "assets/svg/login2.svg",
+                                        height: 20.h,
+                                        width: 20.w,
+                                      ),
+                                label: Text(
+                                  controller.isLoading.value
+                                      ? 'Logging in...'
+                                      : 'LOGIN',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w600,
+                                    fontFamily: FontFamily.poppins,
+                                    fontSize: 14.sp,
+                                  ),
                                 ),
                               ),
-                              onPressed: () {
-                                context.goNamed(navigationRoute);
-                              },
-                              icon: const Icon(
-                                Icons.login,
-                                color: Colors.white,
-                              ),
-                              label: Text(
-                                'LOGIN',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w600,
-                                  fontFamily: FontFamily.poppins,
-                                  fontSize: 14.sp,
-                                ),
-                              ),
-                            ),
-                          ),
+                            );
+                          }),
+
                           const SizedBox(height: 20),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -213,11 +264,11 @@ class BottomCurveClipper extends CustomClipper<Path> {
 
 class _InputField extends StatelessWidget {
   final String label;
-  final String initialValue;
+  final TextEditingController controller;
   final bool obscure;
   const _InputField({
     required this.label,
-    required this.initialValue,
+    required this.controller,
     required this.obscure,
   });
   @override
@@ -236,7 +287,7 @@ class _InputField extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         TextFormField(
-          initialValue: initialValue,
+          controller: controller,
           obscureText: obscure,
           style: TextStyle(
             fontSize: 12.sp,

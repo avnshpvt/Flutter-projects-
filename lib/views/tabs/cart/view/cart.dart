@@ -25,9 +25,23 @@ class CartScreen extends StatelessWidget {
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children:  [
-              Text('Your cart', style: TextStyle(fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 14.sp)),
-              Text('4 Items', style: TextStyle(color: Colors.grey, fontFamily: FontFamily.poppins ,fontSize: 14.sp)),
+            children: [
+              Text(
+                'Your cart',
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontFamily: FontFamily.poppins,
+                  fontSize: 14.sp,
+                ),
+              ),
+              Text(
+                '4 Items',
+                style: TextStyle(
+                  color: Colors.grey,
+                  fontFamily: FontFamily.poppins,
+                  fontSize: 14.sp,
+                ),
+              ),
             ],
           ),
 
@@ -50,11 +64,15 @@ class CartScreen extends StatelessWidget {
           ),
 
           const SizedBox(height: 12),
-           Align(
+          Align(
             alignment: Alignment.centerRight,
             child: Text(
               'Add more items',
-              style: TextStyle(color: Color(0xFFB47A64), fontFamily: FontFamily.poppins ,fontSize: 12.sp),
+              style: TextStyle(
+                color: Color(0xFFB47A64),
+                fontFamily: FontFamily.poppins,
+                fontSize: 12.sp,
+              ),
             ),
           ),
           const SizedBox(height: 40),
@@ -73,7 +91,7 @@ class CartScreen extends StatelessWidget {
                 ),
                 child: Container(
                   width: double.infinity,
-                  padding:  EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 28.h),
+                  padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 28.h),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFBE8C2),
                     borderRadius: BorderRadius.circular(16),
@@ -85,7 +103,7 @@ class CartScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Container(
-                            padding:  EdgeInsets.symmetric(
+                            padding: EdgeInsets.symmetric(
                               horizontal: 12.w,
                               vertical: 6.h,
                             ),
@@ -93,20 +111,20 @@ class CartScreen extends StatelessWidget {
                               color: const Color(0xFFB47A64),
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            child:  Text(
+                            child: Text(
                               'Savings corner',
                               style: TextStyle(
-                                 fontFamily: FontFamily.poppins ,
+                                fontFamily: FontFamily.poppins,
                                 color: Colors.white,
                                 fontWeight: FontWeight.w500,
-                                fontSize: 14.sp
+                                fontSize: 14.sp,
                               ),
                             ),
                           ),
-                           Text(
+                          Text(
                             'Offer ends in 00:24 Mins',
                             style: TextStyle(
-                               fontFamily: FontFamily.poppins ,
+                              fontFamily: FontFamily.poppins,
                               fontSize: 12.sp,
                               color: Color(0xFF6B4A3B),
                             ),
@@ -254,10 +272,22 @@ class CartItem extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(name, style:  TextStyle(fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 12.sp)),
+                Text(
+                  name,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontFamily: FontFamily.poppins,
+                    fontSize: 12.sp,
+                    color: Color(0xFF3CAAAE),
+                  ),
+                ),
                 Text(
                   qty,
-                  style:  TextStyle(fontSize: 10.sp, color: Colors.grey, fontFamily: FontFamily.poppins ,),
+                  style: TextStyle(
+                    fontSize: 10.sp,
+                    color: Colors.grey,
+                    fontFamily: FontFamily.poppins,
+                  ),
                 ),
               ],
             ),
@@ -271,15 +301,29 @@ class CartItem extends StatelessWidget {
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children:  [
+              children: [
                 Icon(Icons.remove, size: 16.sp),
-                Text('10 Kg',style:  TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp)),
+                Text(
+                  '10 Kg',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w500,
+                    fontFamily: FontFamily.poppins,
+                    fontSize: 12.sp,
+                  ),
+                ),
                 Icon(Icons.add, size: 16.sp),
               ],
             ),
           ),
-           SizedBox(width: 15.w),
-          Text(price, style:  TextStyle(fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 12.sp)),
+          SizedBox(width: 15.w),
+          Text(
+            price,
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              fontFamily: FontFamily.poppins,
+              fontSize: 12.sp,
+            ),
+          ),
         ],
       ),
     );
@@ -308,10 +352,33 @@ class SavingRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
-          Expanded(child: Text(name,style:  TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp))),
-          Text(qty,style:  TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp)),
-           SizedBox(width: 40.w),
-          Text(price, style:  TextStyle(fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 12.sp)),
+          Expanded(
+            child: Text(
+              name,
+              style: TextStyle(
+                fontWeight: FontWeight.w500,
+                fontFamily: FontFamily.poppins,
+                fontSize: 12.sp,
+              ),
+            ),
+          ),
+          Text(
+            qty,
+            style: TextStyle(
+              fontWeight: FontWeight.w500,
+              fontFamily: FontFamily.poppins,
+              fontSize: 12.sp,
+            ),
+          ),
+          SizedBox(width: 40.w),
+          Text(
+            price,
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              fontFamily: FontFamily.poppins,
+              fontSize: 12.sp,
+            ),
+          ),
         ],
       ),
     );

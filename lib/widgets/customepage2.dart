@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:b2b_souq/gen/fonts.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 
 class ProductDetailsScaffold extends StatefulWidget {
   final String title;
@@ -102,12 +103,9 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
                       alignment: Alignment.topLeft,
                       child: GestureDetector(
                         onTap: widget.onBack ?? () => Navigator.pop(context),
-                        child: const CircleAvatar(
+                        child: CircleAvatar(
                           backgroundColor: Color(0xffF2F3EA),
-                          child: Icon(
-                            Icons.arrow_back,
-                            color: Color(0xff338286),
-                          ),
+                          child: SvgPicture.asset("assets/svg/back.svg"),
                         ),
                       ),
                     ),

@@ -77,8 +77,22 @@ class $AssetsPngGen {
   AssetGenImage get beetroot4 =>
       const AssetGenImage('assets/png/beetroot4.png');
 
+  /// File path: assets/png/loginb2b.png
+  AssetGenImage get loginb2b => const AssetGenImage('assets/png/loginb2b.png');
+
+  /// File path: assets/png/loginbg (2).png
+  AssetGenImage get loginbg2 =>
+      const AssetGenImage('assets/png/loginbg (2).png');
+
+  /// File path: assets/png/logo.png
+  AssetGenImage get logo => const AssetGenImage('assets/png/logo.png');
+
   /// File path: assets/png/pattern.png
   AssetGenImage get pattern => const AssetGenImage('assets/png/pattern.png');
+
+  /// File path: assets/png/registerbg.png
+  AssetGenImage get registerbg =>
+      const AssetGenImage('assets/png/registerbg.png');
 
   /// File path: assets/png/restaurant (2).png
   AssetGenImage get restaurant2 =>
@@ -92,13 +106,23 @@ class $AssetsPngGen {
     beetroot2,
     beetroot3,
     beetroot4,
+    loginb2b,
+    loginbg2,
+    logo,
     pattern,
+    registerbg,
     restaurant2,
   ];
 }
 
 class $AssetsSvgGen {
   const $AssetsSvgGen();
+
+  /// File path: assets/svg/add.svg
+  String get add => 'assets/svg/add.svg';
+
+  /// File path: assets/svg/back.svg
+  String get back => 'assets/svg/back.svg';
 
   /// File path: assets/svg/bag.svg
   String get bag => 'assets/svg/bag.svg';
@@ -118,14 +142,32 @@ class $AssetsSvgGen {
   /// File path: assets/svg/home.svg
   String get home => 'assets/svg/home.svg';
 
+  /// File path: assets/svg/login2.svg
+  String get login2 => 'assets/svg/login2.svg';
+
+  /// File path: assets/svg/logo.svg
+  String get logo => 'assets/svg/logo.svg';
+
+  /// File path: assets/svg/logout (2).svg
+  String get logout2 => 'assets/svg/logout (2).svg';
+
   /// File path: assets/svg/meat.svg
   String get meat => 'assets/svg/meat.svg';
+
+  /// File path: assets/svg/notification.svg
+  String get notification => 'assets/svg/notification.svg';
 
   /// File path: assets/svg/profile.svg
   String get profile => 'assets/svg/profile.svg';
 
+  /// File path: assets/svg/repeat.svg
+  String get repeat => 'assets/svg/repeat.svg';
+
   /// File path: assets/svg/report.svg
   String get report => 'assets/svg/report.svg';
+
+  /// File path: assets/svg/search2.svg
+  String get search2 => 'assets/svg/search2.svg';
 
   /// File path: assets/svg/service.svg
   String get service => 'assets/svg/service.svg';
@@ -144,15 +186,23 @@ class $AssetsSvgGen {
 
   /// List of all assets
   List<String> get values => [
+    add,
+    back,
     bag,
     cart,
     compare,
     edit2,
     fish,
     home,
+    login2,
+    logo,
+    logout2,
     meat,
+    notification,
     profile,
+    repeat,
     report,
+    search2,
     service,
     spices,
     truck,

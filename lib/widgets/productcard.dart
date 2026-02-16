@@ -57,7 +57,7 @@ class ProductCard extends StatelessWidget {
                 height: 57.h,
                 width: 55.w,
                 decoration: const BoxDecoration(shape: BoxShape.circle),
-                clipBehavior: Clip.antiAlias,
+                clipBehavior: Clip.hardEdge,
                 child: Image.asset('assets/png/6658 1.png', fit: BoxFit.cover),
               ),
               SizedBox(height: 5.h),
@@ -67,7 +67,9 @@ class ProductCard extends StatelessWidget {
                   fontFamily: FontFamily.poppins,
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
-                  color: const Color(0xFFB47A64),
+                  color: isCarousel
+                      ? const Color(0xFFB47A64)
+                      : const Color(0xFF3CAAAE),
                 ),
               ),
               Text(

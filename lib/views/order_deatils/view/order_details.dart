@@ -38,7 +38,7 @@ class OrderDetailsScreen extends StatelessWidget {
               fit: BoxFit.scaleDown,
             ),
           ),
-           SizedBox(width: 12.w),
+          SizedBox(width: 12.w),
           Expanded(
             child: ElevatedButton(
               onPressed: () {
@@ -49,12 +49,14 @@ class OrderDetailsScreen extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10.r),
                 ),
-                padding:  EdgeInsets.symmetric(vertical: 14.h),
+                padding: EdgeInsets.symmetric(vertical: 14.h),
               ),
-              child:  Text(
+              child: Text(
                 'CHECK OUT 28.000      ➝',
                 style: TextStyle(
-                  fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 15.sp,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: FontFamily.poppins,
+                  fontSize: 15.sp,
                   color: Colors.white,
                 ),
               ),
@@ -65,50 +67,79 @@ class OrderDetailsScreen extends StatelessWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-           SizedBox(height: 6.h),
-           Text(
+          SizedBox(height: 6.h),
+          Text(
             'Beetroot',
             style: TextStyle(
-              fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 19.sp,
-              color: Color(0xFF1B6F6A),
+              fontWeight: FontWeight.w600,
+              fontFamily: FontFamily.poppins,
+              fontSize: 19.sp,
+              color: Color(0xFF3CAAAE),
             ),
           ),
-           SizedBox(height: 6.h),
+          SizedBox(height: 6.h),
           Container(
-            padding:  EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
             decoration: BoxDecoration(
               color: const Color(0xFFEAF7D8),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(
+                color: const Color(0xFF688384).withValues(alpha: 0.5),
+              ),
             ),
-            child:  Text('Vegetables', style: TextStyle(fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 12.sp)),
+            padding: EdgeInsets.only(
+              left: 12.w,
+              right: 12.w,
+              top: 4.h,
+              bottom: 4.h,
+            ),
+            child: Text(
+              "Vegetables",
+              style: TextStyle(
+                fontSize: 9.sp,
+                color: const Color(0xFF5E7A7B),
+                fontWeight: FontWeight.w500,
+                fontFamily: FontFamily.poppins,
+              ),
+            ),
           ),
           const SizedBox(height: 12),
-           Text(
+          Text(
             'BD: 26.000',
-            style: TextStyle(fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 19.sp),
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              fontFamily: FontFamily.poppins,
+              fontSize: 19.sp,
+            ),
           ),
 
-           SizedBox(height: 14.h),
+          SizedBox(height: 14.h),
 
           Container(
-            padding:  EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.r),
               border: Border.all(color: const Color(0xFF7E9896)),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              children:  [
+              children: [
                 Icon(Icons.remove, size: 18.sp),
                 SizedBox(width: 14),
-                Text('20 Kg', style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp)),
+                Text(
+                  '20 Kg',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w500,
+                    fontFamily: FontFamily.poppins,
+                    fontSize: 12.sp,
+                  ),
+                ),
                 SizedBox(width: 14),
                 Icon(Icons.add, size: 18.sp),
               ],
             ),
           ),
 
-           SizedBox(height: 22.h),
+          SizedBox(height: 22.h),
 
           _SectionTile(
             title: 'Delivery Location',
@@ -152,12 +183,21 @@ class OrderDetailsScreen extends StatelessWidget {
 
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children:  [
-              Text('Total:', style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 13.sp)),
+            children: [
+              Text(
+                'Total:',
+                style: TextStyle(
+                  fontWeight: FontWeight.w500,
+                  fontFamily: FontFamily.poppins,
+                  fontSize: 13.sp,
+                ),
+              ),
               Text(
                 'BD: 28.000',
                 style: TextStyle(
-                  fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 22.sp,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: FontFamily.poppins,
+                  fontSize: 22.sp,
                   color: Color(0xff445C5D),
                 ),
               ),
@@ -198,11 +238,23 @@ class _SectionTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style:  TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 14.sp)),
+              Text(
+                title,
+                style: TextStyle(
+                  fontWeight: FontWeight.w500,
+                  fontFamily: FontFamily.poppins,
+                  fontSize: 14.sp,
+                ),
+              ),
               const SizedBox(height: 4),
               Text(
                 subtitle,
-                style:  TextStyle(fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 12.sp, color: Color(0xFF6B8E8A)),
+                style: TextStyle(
+                  fontWeight: FontWeight.w400,
+                  fontFamily: FontFamily.poppins,
+                  fontSize: 12.sp,
+                  color: Color(0xFF6B8E8A),
+                ),
               ),
             ],
           ),
@@ -226,11 +278,21 @@ class _PriceRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style:  TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp, color: Color(0xFF6B8E8A)),
+          style: TextStyle(
+            fontWeight: FontWeight.w500,
+            fontFamily: FontFamily.poppins,
+            fontSize: 12.sp,
+            color: Color(0xFF6B8E8A),
+          ),
         ),
         Text(
           value,
-          style:  TextStyle(fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 12.sp, color: Color(0xFF6B8E8A)),
+          style: TextStyle(
+            fontWeight: FontWeight.w400,
+            fontFamily: FontFamily.poppins,
+            fontSize: 12.sp,
+            color: Color(0xFF6B8E8A),
+          ),
         ),
       ],
     );

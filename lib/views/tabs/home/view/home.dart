@@ -53,13 +53,17 @@ class HomeScreen extends StatelessWidget {
                                   ),
                                   child: Row(
                                     children: [
-                                      Icon(Icons.search, color: Colors.grey),
-                                      SizedBox(width: 8),
+                                      SvgPicture.asset(
+                                        'assets/svg/search2.svg',
+                                        height: 20.h,
+                                        width: 20.w,
+                                      ),
+                                      SizedBox(width: 16.w),
                                       Text(
                                         'Search anything',
                                         style: TextStyle(
                                           fontSize: 13.sp,
-                                          color: Colors.grey,
+                                          color: Color(0xff445C5D),
                                           fontFamily: FontFamily.poppins,
                                         ),
                                       ),
@@ -75,7 +79,10 @@ class HomeScreen extends StatelessWidget {
                                   color: Colors.white,
                                   shape: BoxShape.circle,
                                 ),
-                                child: const Icon(Icons.notifications_none),
+                                child: SvgPicture.asset(
+                                  'assets/svg/notification.svg',
+                                  fit: BoxFit.scaleDown,
+                                ),
                               ),
                             ],
                           ),
@@ -204,7 +211,6 @@ class HomeScreen extends StatelessWidget {
                           price: 'BD: 20.000',
                           isFavorite: true,
                         ),
-                        
                       ];
 
                       return Padding(

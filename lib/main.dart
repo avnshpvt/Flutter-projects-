@@ -1,7 +1,7 @@
-
 import 'package:b2b_souq/controllers/auth_controller.dart';
 import 'package:b2b_souq/init.dart';
 import 'package:b2b_souq/router.dart';
+import 'package:b2b_souq/utils/offline/globalofflinegate.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,13 +33,18 @@ class MyApp extends StatelessWidget {
               elevation: 0,
             ),
           ),
-           routeInformationParser: createRouter(
+          routeInformationParser: createRouter(
             authController,
           ).routeInformationParser,
           routerDelegate: createRouter(authController).routerDelegate,
           routeInformationProvider: createRouter(
             authController,
           ).routeInformationProvider,
+
+          builder: (context, child) {
+            if (child == null) return const SizedBox();
+            return NetworkGate(child: child);
+          },
         );
       },
     );

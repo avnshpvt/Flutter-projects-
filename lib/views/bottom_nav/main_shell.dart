@@ -27,7 +27,7 @@ class _MainShellState extends State<MainShell> {
 
   @override
   Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.of(context).viewInsets;
+    final bottomInset = MediaQuery.of(context).viewPadding;
     final pages = [
       HomeScreen(),
       CartScreen(),
@@ -37,6 +37,7 @@ class _MainShellState extends State<MainShell> {
     ];
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: const Color(0xFFF5F7F7),
       body: pages[currentIndex],
       bottomSheet: Container(

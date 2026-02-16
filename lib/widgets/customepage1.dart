@@ -1,6 +1,7 @@
 import 'package:b2b_souq/gen/fonts.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 
 class StackedHeaderScaffold extends StatelessWidget {
   final String title;
@@ -58,6 +59,7 @@ class StackedHeaderScaffold extends StatelessWidget {
         EdgeInsets.fromLTRB(16.w, 20.h, 16.w, showBottomSheet ? 120.h : 24.h);
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: const Color(0xFFF5F7F7),
       body: Stack(
         children: [
@@ -76,12 +78,9 @@ class StackedHeaderScaffold extends StatelessWidget {
                       alignment: Alignment.topLeft,
                       child: GestureDetector(
                         onTap: onBack ?? () => Navigator.pop(context),
-                        child: const CircleAvatar(
+                        child: CircleAvatar(
                           backgroundColor: Color(0xffF2F3EA),
-                          child: Icon(
-                            Icons.arrow_back,
-                            color: Color(0xff338286),
-                          ),
+                          child: SvgPicture.asset("assets/svg/back.svg"),
                         ),
                       ),
                     ),

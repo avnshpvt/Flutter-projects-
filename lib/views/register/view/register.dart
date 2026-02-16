@@ -3,6 +3,7 @@ import 'package:b2b_souq/router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 class RegisterScreen extends StatelessWidget {
@@ -100,9 +101,10 @@ class RegisterScreen extends StatelessWidget {
                                 ),
                               ),
                               onPressed: () {},
-                              icon: const Icon(
-                                Icons.login,
-                                color: Colors.white,
+                              icon: SvgPicture.asset(
+                                "assets/svg/login2.svg",
+                                height: 20.h,
+                                width: 20.w,
                               ),
                               label: Text(
                                 'REGISTER',
@@ -115,7 +117,7 @@ class RegisterScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                           SizedBox(height: 10.h),
+                          SizedBox(height: 10.h),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -142,8 +144,10 @@ class RegisterScreen extends StatelessWidget {
                                 ),
                               ),
                               SizedBox(
-                            height: MediaQuery.of(context).viewPadding.bottom+8,
-                          ),
+                                height:
+                                    MediaQuery.of(context).viewPadding.bottom +
+                                    8,
+                              ),
                             ],
                           ),
                         ],

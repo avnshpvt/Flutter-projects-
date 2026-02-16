@@ -3,6 +3,7 @@ import 'package:b2b_souq/router.dart';
 import 'package:flutter/material.dart';
 import 'package:b2b_souq/widgets/customepage1.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 // import 'package:get/get_connect/http/src/utils/utils.dart';
 
@@ -42,21 +43,21 @@ class _StorehistoryState extends State<Storehistory> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-             SizedBox(height: 6.h),
+            SizedBox(height: 6.h),
             _Tabs(selected: selectedTab, onChanged: onTabChange),
-             SizedBox(height: 14.h),
+            SizedBox(height: 14.h),
             _SearchBar(onChanged: onSearch),
-             SizedBox(height: 16.h),
+            SizedBox(height: 16.h),
             if (selectedTab == OrderStatus.all ||
                 selectedTab == OrderStatus.completed)
               if (matchesSearch('tomato potato al zayani'))
                 const _ProductOrderCard(),
-             SizedBox(height: 14.h),
+            SizedBox(height: 14.h),
             if (selectedTab == OrderStatus.all ||
                 selectedTab == OrderStatus.ongoing)
               if (matchesSearch('ac maintenance coolfix'))
                 const _ServiceOrderCard(),
-             SizedBox(height: 20.h),
+            SizedBox(height: 20.h),
           ],
         ),
       ),
@@ -128,7 +129,9 @@ class _TabItem extends StatelessWidget {
           child: Text(
             text,
             style: TextStyle(
-              fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 12.sp,
+              fontWeight: FontWeight.w600,
+              fontFamily: FontFamily.poppins,
+              fontSize: 12.sp,
               color: selected ? const Color(0xff245C4C) : Colors.black54,
             ),
           ),
@@ -147,35 +150,41 @@ class _SearchBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 46.h,
-      padding:  EdgeInsets.symmetric(horizontal: 14.w,),
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 0.h),
       decoration: BoxDecoration(
         color: const Color(0xffF6F8F8),
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
         children: [
-           Icon(Icons.search, color: Colors.black45),
-           SizedBox(width: 8.w),
+          SvgPicture.asset('assets/svg/search2.svg', height: 20.h, width: 20.w),
+          SizedBox(width: 8.w),
           Expanded(
             child: TextField(
+              cursorColor: const Color(0xff445C5D),
               onChanged: onChanged,
-              decoration:  InputDecoration(
+              decoration: InputDecoration(
                 hintText: 'Search by Order ID, Product, or Supplier',
                 border: InputBorder.none,
-                hintStyle: TextStyle(color: Colors.black45, fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp),
+                hintStyle: TextStyle(
+                  color: Color(0xff445C5D),
+                  fontWeight: FontWeight.w500,
+                  fontFamily: FontFamily.poppins,
+                  fontSize: 12.sp,
+                ),
               ),
             ),
           ),
-           SizedBox(width: 12.w),
-           VerticalDivider(width: 1.w),
-           SizedBox(width: 12.w),
+          SizedBox(width: 12.w),
+          VerticalDivider(width: 1.w),
+          SizedBox(width: 12.w),
           GestureDetector(
             onTap: () {
               ScaffoldMessenger.of(
                 context,
               ).showSnackBar(const SnackBar(content: Text('Filter clicked')));
             },
-            child:  Icon(Icons.tune, size: 20.sp),
+            child: Icon(Icons.tune, size: 20.sp, color: Color(0xff338286)),
           ),
         ],
       ),
@@ -202,13 +211,27 @@ class _ProductOrderCard extends StatelessWidget {
               chipColor: Color(0xffE6F4F1),
               textColor: Color(0xff245C4C),
             ),
-             SizedBox(height: 4.h),
-             Text('Order Date: 12 Aug 2025',style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp),),
-             SizedBox(height: 4.h),
-             Text('Supplier: Al Zayani Farms - HIDD',style: TextStyle(fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 12.sp),),
-             SizedBox(height: 14.h),
-            const DottedDivider(),
-             SizedBox(height: 10.h),
+            SizedBox(height: 4.h),
+            Text(
+              'Order Date: 12 Aug 2025',
+              style: TextStyle(
+                fontWeight: FontWeight.w500,
+                fontFamily: FontFamily.poppins,
+                fontSize: 12.sp,
+              ),
+            ),
+            SizedBox(height: 4.h),
+            Text(
+              'Supplier: Al Zayani Farms - HIDD',
+              style: TextStyle(
+                fontWeight: FontWeight.w500,
+                fontFamily: FontFamily.poppins,
+                fontSize: 12.sp,
+              ),
+            ),
+            SizedBox(height: 14.h),
+            DottedDivider(),
+            SizedBox(height: 10.h),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -259,9 +282,16 @@ class _ServiceOrderCard extends StatelessWidget {
             textColor: Color(0xffB78B00),
           ),
           const SizedBox(height: 4),
-           Text('Service Provider: CoolFix AC Services',style: TextStyle(fontWeight: FontWeight.w400, fontFamily: FontFamily.poppins ,fontSize: 11.sp),),
+          Text(
+            'Service Provider: CoolFix AC Services',
+            style: TextStyle(
+              fontWeight: FontWeight.w400,
+              fontFamily: FontFamily.poppins,
+              fontSize: 11.sp,
+            ),
+          ),
           const SizedBox(height: 10),
-          const DottedDivider(),
+          DottedDivider(),
           const SizedBox(height: 10),
           Row(
             children: [
@@ -274,15 +304,17 @@ class _ServiceOrderCard extends StatelessWidget {
               //     fit: BoxFit.cover,
               //   ),
               // ),
-               SizedBox(width: 12.w),
-               Expanded(
+              SizedBox(width: 12.w),
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'AC General Maintenance   (1 Unit)',
                       style: TextStyle(
-                        fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 12.sp
+                        fontWeight: FontWeight.w600,
+                        fontFamily: FontFamily.poppins,
+                        fontSize: 12.sp,
                       ),
                     ),
                   ],
@@ -361,16 +393,13 @@ class _Card extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding:  EdgeInsets.all(16.sp),
+      padding: EdgeInsets.all(16.sp),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18.r),
+        border: Border.all(color: Color(0xff5E7A7B).withValues(alpha: 0.2)),
         boxShadow: const [
-          BoxShadow(
-            color: Colors.black12,
-            blurRadius: 12,
-            offset: Offset(0, 6),
-          ),
+          BoxShadow(color: Colors.black12, offset: Offset(0, 0)),
         ],
       ),
       child: child,
@@ -398,18 +427,27 @@ class _HeaderRow extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style:  TextStyle(fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 12.sp),
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              fontFamily: FontFamily.poppins,
+              fontSize: 12.sp,
+            ),
           ),
         ),
         Container(
-          padding:  EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
+          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
           decoration: BoxDecoration(
             color: chipColor,
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
             chipText,
-            style: TextStyle(color: textColor, fontWeight: FontWeight.w600, fontFamily: FontFamily.poppins ,fontSize: 12.sp),
+            style: TextStyle(
+              color: textColor,
+              fontWeight: FontWeight.w600,
+              fontFamily: FontFamily.poppins,
+              fontSize: 12.sp,
+            ),
           ),
         ),
       ],
@@ -447,9 +485,11 @@ class _ActionsRow extends StatelessWidget {
             (e) => Expanded(
               child: Container(
                 height: 30.h,
-                margin:  EdgeInsets.symmetric(horizontal: 4.w),
+                margin: EdgeInsets.symmetric(horizontal: 4.w),
                 decoration: BoxDecoration(
-                  border: Border.all(color: Colors.black12),
+                  border: Border.all(
+                    color: Color(0xff5E7A7B).withValues(alpha: 0.2),
+                  ),
                   borderRadius: BorderRadius.circular(24.r),
                 ),
                 child: Row(
@@ -459,8 +499,10 @@ class _ActionsRow extends StatelessWidget {
                     const SizedBox(width: 6),
                     Text(
                       e,
-                      style:  TextStyle(
-                        fontWeight: FontWeight.w500, fontFamily: FontFamily.poppins ,fontSize: 10.sp
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontFamily: FontFamily.poppins,
+                        fontSize: 10.sp,
                       ),
                     ),
                   ],
@@ -535,13 +577,13 @@ class DottedDivider extends StatelessWidget {
   final double dashWidth;
   final double dashSpace;
 
-  const DottedDivider({
+  DottedDivider({
     super.key,
     this.height = 1,
-    this.color = Colors.black26,
+    Color? color,
     this.dashWidth = 6,
     this.dashSpace = 4,
-  });
+  }) : color = color ?? Color(0xff5E7A7B).withValues(alpha: 0.2);
 
   @override
   Widget build(BuildContext context) {

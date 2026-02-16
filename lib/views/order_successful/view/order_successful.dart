@@ -26,17 +26,22 @@ class OrderSuccessScreen extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14.r),
           ),
-          padding:  EdgeInsets.symmetric(vertical: 16.h),
+          padding: EdgeInsets.symmetric(vertical: 16.h),
         ),
-        child:  Text(
+        child: Text(
           'DONE',
-          style: TextStyle(fontWeight: FontWeight.w600, color: Colors.white,fontFamily: FontFamily.poppins,fontSize: 16.sp),
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
+            fontFamily: FontFamily.poppins,
+            fontSize: 16.sp,
+          ),
         ),
       ),
 
       body: Column(
         children: [
-           SizedBox(height: 30.h),
+          SizedBox(height: 30.h),
 
           Column(
             children: [
@@ -50,35 +55,39 @@ class OrderSuccessScreen extends StatelessWidget {
                 child: SvgPicture.asset(
                   "assets/svg/truck.svg",
                   fit: BoxFit.scaleDown,
-
                 ),
               ),
 
-               SizedBox(height: 14.h),
+              SizedBox(height: 14.h),
 
-               Text(
+              Text(
                 'Thank you,\nAl Noor Restaurant',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontFamily: FontFamily.poppins,
                   fontWeight: FontWeight.w500,
-                  color: Color(0xFF1B6F6A),
+                  color: Color(0xFF3CAAAE),
                 ),
               ),
 
-               SizedBox(height: 6.h),
+              SizedBox(height: 6.h),
 
-               Text(
+              Text(
                 'Your order is on the way.',
-                style: TextStyle(color: Color(0xFF6B8E8A),fontFamily: FontFamily.poppins,fontSize: 14.sp,fontWeight: FontWeight.w500),
+                style: TextStyle(
+                  color: Color(0xFF6B8E8A),
+                  fontFamily: FontFamily.poppins,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
 
-               SizedBox(height: 20.h),
+              SizedBox(height: 20.h),
 
               Container(
                 width: double.infinity,
-                padding:  EdgeInsets.all(16.sp),
+                padding: EdgeInsets.all(16.sp),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16.r),
                   border: Border.all(color: const Color(0xFFE3EAE9)),
@@ -86,42 +95,58 @@ class OrderSuccessScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                     Text(
+                    Text(
                       'Order Summary',
-                      style: TextStyle(fontWeight: FontWeight.w500,fontFamily: FontFamily.poppins,fontSize: 14.sp),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontFamily: FontFamily.poppins,
+                        fontSize: 14.sp,
+                      ),
                     ),
 
-                     SizedBox(height: 12.h),
+                    SizedBox(height: 12.h),
 
                     _row('Order ID:', '#RQ4125'),
                     _row('Order Date and Time:', '02-08-2025, 11:43 PM'),
 
-                     Divider(height: 28.h),
+                    Divider(height: 28.h),
 
-                     Text(
+                    Text(
                       'Delivering to:',
-                      style: TextStyle(fontWeight: FontWeight.w500,fontFamily: FontFamily.poppins,fontSize: 14.sp),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontFamily: FontFamily.poppins,
+                        fontSize: 14.sp,
+                      ),
                     ),
 
-
-                     Text(
+                    Text(
                       'Al Noor Restaurant\n'
                       'Block 318, Hoora, Manama,\n'
                       'Kingdom of Bahrain',
-                      style: TextStyle(fontSize: 12.sp, color: Color(0xFF6B8E8A),fontFamily: FontFamily.poppins,fontWeight: FontWeight.w400),
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        color: Color(0xFF6B8E8A),
+                        fontFamily: FontFamily.poppins,
+                        fontWeight: FontWeight.w400,
+                      ),
                     ),
 
-                     Divider(height: 28.h),
+                    Divider(height: 28.h),
 
-                     Text(
+                    Text(
                       'Payment Method:',
-                      style: TextStyle(fontWeight: FontWeight.w500,fontFamily: FontFamily.poppins,fontSize: 14.sp),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontFamily: FontFamily.poppins,
+                        fontSize: 14.sp,
+                      ),
                     ),
 
                     const SizedBox(height: 6),
 
                     Row(
-                      children:  [
+                      children: [
                         Icon(Icons.payments_outlined, size: 16.sp),
                         SizedBox(width: 6),
                         Text(
@@ -129,33 +154,42 @@ class OrderSuccessScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 12.sp,
                             color: Color(0xFF6B8E8A),
-                            fontFamily: FontFamily.poppins,fontWeight: FontWeight.w400
+                            fontFamily: FontFamily.poppins,
+                            fontWeight: FontWeight.w400,
                           ),
                         ),
                       ],
                     ),
 
-                     Divider(height: 28.h),
+                    Divider(height: 28.h),
 
-                     Text(
+                    Text(
                       'Order Info',
-                      style: TextStyle(fontWeight: FontWeight.w500,fontFamily: FontFamily.poppins,fontSize: 14.sp),
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontFamily: FontFamily.poppins,
+                        fontSize: 14.sp,
+                      ),
                     ),
 
-                     SizedBox(height: 10.h),
+                    SizedBox(height: 10.h),
 
                     _priceRow('Sub total:', 'BD: 26.000'),
-                     SizedBox(height: 6),
+                    SizedBox(height: 6),
                     _priceRow('Shipping Cost:', 'BD: 2.000'),
 
-                     Divider(height: 24.h),
+                    Divider(height: 24.h),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children:  [
+                      children: [
                         Text(
                           'Total:',
-                          style: TextStyle(fontWeight: FontWeight.w500,fontFamily: FontFamily.poppins,fontSize: 12.sp,),
+                          style: TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontFamily: FontFamily.poppins,
+                            fontSize: 12.sp,
+                          ),
                         ),
                         Text(
                           'BD: 28.000',
@@ -171,7 +205,7 @@ class OrderSuccessScreen extends StatelessWidget {
                 ),
               ),
 
-               SizedBox(height: 18.h),
+              SizedBox(height: 18.h),
 
               Row(
                 children: [
@@ -223,11 +257,21 @@ class OrderSuccessScreen extends StatelessWidget {
         children: [
           Text(
             left,
-            style:  TextStyle(fontSize: 12.sp, color: Color(0xFF6B8E8A),fontFamily: FontFamily.poppins,fontWeight: FontWeight.w500),
+            style: TextStyle(
+              fontSize: 12.sp,
+              color: Color(0xFF6B8E8A),
+              fontFamily: FontFamily.poppins,
+              fontWeight: FontWeight.w500,
+            ),
           ),
           Text(
             right,
-            style:  TextStyle(fontSize: 12.sp, color: Color(0xFF6B8E8A),fontFamily: FontFamily.poppins,fontWeight: FontWeight.w400),
+            style: TextStyle(
+              fontSize: 12.sp,
+              color: Color(0xFF6B8E8A),
+              fontFamily: FontFamily.poppins,
+              fontWeight: FontWeight.w400,
+            ),
           ),
         ],
       ),
@@ -240,11 +284,21 @@ class OrderSuccessScreen extends StatelessWidget {
       children: [
         Text(
           label,
-          style:  TextStyle(fontSize: 12.sp, color: Color(0xFF6B8E8A),fontFamily: FontFamily.poppins,fontWeight: FontWeight.w500),
+          style: TextStyle(
+            fontSize: 12.sp,
+            color: Color(0xFF6B8E8A),
+            fontFamily: FontFamily.poppins,
+            fontWeight: FontWeight.w500,
+          ),
         ),
         Text(
           value,
-          style:  TextStyle(fontSize: 12.sp, color: Color(0xFF6B8E8A),fontFamily: FontFamily.poppins,fontWeight: FontWeight.w400),
+          style: TextStyle(
+            fontSize: 12.sp,
+            color: Color(0xFF6B8E8A),
+            fontFamily: FontFamily.poppins,
+            fontWeight: FontWeight.w400,
+          ),
         ),
       ],
     );
