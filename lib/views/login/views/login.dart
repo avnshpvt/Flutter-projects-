@@ -17,11 +17,12 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   late final LoginController controller;
+  final _formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
     super.initState();
-     controller = Get.find<LoginController>();
+    controller = Get.find<LoginController>();
   }
 
   @override
@@ -88,17 +89,42 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ),
                           const SizedBox(height: 24),
-                          _InputField(
-                            label: 'Email / Mobile',
-                            controller: controller.emailController,
-                            obscure: false,
+                          Form(
+                            key: _formKey,
+                            child: Column(
+                              children: [
+                                _InputField(
+                                  hint: 'Enter your email or phone',
+                                  label: 'Email / Mobile',
+                                  controller: controller.emailController,
+                                  obscure: false,
+                                  validator: (value) {
+                                    if (value == null || value.trim().isEmpty) {
+                                      return 'Email or mobile is required,';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                const SizedBox(height: 14),
+                                _InputField(
+                                  hint: 'Enter your password',
+                                  label: 'Password',
+                                  controller: controller.passwordController,
+                                  obscure: true,
+                                  validator: (value) {
+                                    if (value == null || value.trim().isEmpty) {
+                                      return 'Password is required';
+                                    }
+                                    if (value.length < 6) {
+                                      return 'Password must be at least 6 characters';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                              ],
+                            ),
                           ),
-                          const SizedBox(height: 14),
-                          _InputField(
-                            label: 'Password',
-                            controller: controller.passwordController,
-                            obscure: true,
-                          ),
+
                           const SizedBox(height: 12),
                           Obx(() {
                             if (controller.errorMessage.value.isEmpty) {
@@ -158,15 +184,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                 onPressed: controller.isLoading.value
                                     ? null
                                     : () async {
-                                        await controller.login();
+                                        FocusScope.of(context).unfocus();
 
-                                        if (controller
-                                                .loginData
-                                                .value
-                                                ?.status ==
-                                            true) {
-                                          context.goNamed(navigationRoute);
+                                        if (!_formKey.currentState!
+                                            .validate()) {
+                                          return;
                                         }
+
+                                        await controller.login();
                                       },
                                 icon: controller.isLoading.value
                                     ? SizedBox(
@@ -262,40 +287,83 @@ class BottomCurveClipper extends CustomClipper<Path> {
   bool shouldReclip(CustomClipper<Path> oldClipper) => false;
 }
 
-class _InputField extends StatelessWidget {
+class _InputField extends StatefulWidget {
   final String label;
+  final String? hint;
   final TextEditingController controller;
   final bool obscure;
+  final String? Function(String?)? validator;
+
   const _InputField({
     required this.label,
     required this.controller,
     required this.obscure,
+    this.hint,
+    this.validator,
   });
+
+  @override
+  State<_InputField> createState() => _InputFieldState();
+}
+
+class _InputFieldState extends State<_InputField> {
+  late bool _isObscured;
+
+  @override
+  void initState() {
+    super.initState();
+    _isObscured = widget.obscure;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label,
+          widget.label,
           style: TextStyle(
             fontSize: 12.sp,
-            color: Color(0xff5E7A7B),
+            color: const Color(0xff5E7A7B),
             fontWeight: FontWeight.w400,
             fontFamily: FontFamily.poppins,
           ),
         ),
         const SizedBox(height: 6),
         TextFormField(
-          controller: controller,
-          obscureText: obscure,
+          controller: widget.controller,
+          obscureText: _isObscured,
+          validator: widget.validator,
           style: TextStyle(
             fontSize: 12.sp,
             fontFamily: FontFamily.poppins,
-            color: Color(0xff5E7A7B),
+            color: const Color(0xff5E7A7B),
             fontWeight: FontWeight.w500,
           ),
           decoration: InputDecoration(
+            hintText: widget.hint,
+            hintStyle: TextStyle(
+              fontSize: 12.sp,
+              fontFamily: FontFamily.poppins,
+              color: const Color(0xff5E7A7B).withValues(alpha: 0.5),
+              fontWeight: FontWeight.w500,
+            ),
+
+            suffixIcon: widget.obscure
+                ? IconButton(
+                    icon: Icon(
+                      _isObscured ? Icons.visibility_off : Icons.visibility,
+                      color: const Color(0xff5E7A7B),
+                      size: 16.h,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _isObscured = !_isObscured;
+                      });
+                    },
+                  )
+                : null,
+
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 12,
               vertical: 14,

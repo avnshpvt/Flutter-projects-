@@ -1,7 +1,9 @@
+import 'dart:io';
 
 import 'package:b2b_souq/rest/interceptor.dart';
 import 'package:b2b_souq/utils/config.dart';
 import 'package:b2b_souq/views/login/model/loginmodel.dart';
+import 'package:b2b_souq/views/tabs/profile/model/profilemodel.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -41,4 +43,25 @@ abstract class RestClient {
 
   @POST('/user-logout')
   Future<dynamic> logout();
+
+  @POST('/user-register')
+  Future<dynamic> register({
+    @Part(name: 'name') String? name,
+    @Part(name: 'mobile_number') String? phonenumber,
+    @Part(name: 'email') required String email,
+    @Part(name: 'password') required String password,
+    @Part(name: 'address') String? address,
+    @Part(name: 'image') File? image,
+  });
+
+  @POST('/user-profile')
+  Future<ProfileModel> getProfile();
+
+  @POST('/edit-user-profile')
+  Future<dynamic> editProfile({
+    @Part(name: 'name') String? name,
+    @Part(name: 'mobile_number') String? phonenumber,
+    @Part(name: 'email') String? email,
+    @Part(name: 'image') File? image,
+  });
 }

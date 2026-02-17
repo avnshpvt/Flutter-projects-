@@ -18,6 +18,13 @@ class LoginController extends GetxController {
   final passwordController = TextEditingController();
 
   Future<void> login() async {
+     final email = emailController.text.trim();
+  final password = passwordController.text.trim();
+
+  if (email.isEmpty || password.isEmpty) {
+    showESnackbar(Get.context!, "Please fill all fields");
+    return;
+  }
     try {
       isLoading.value = true;
       errorMessage.value = '';

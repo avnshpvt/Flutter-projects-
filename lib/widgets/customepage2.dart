@@ -1,8 +1,9 @@
 import 'dart:async';
 import 'package:b2b_souq/gen/fonts.gen.dart';
+import 'package:b2b_souq/widgets/profileshimmer.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 
 class ProductDetailsScaffold extends StatefulWidget {
   final String title;
@@ -39,8 +40,10 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
   @override
   void initState() {
     super.initState();
+
     if (widget.images.length > 1) {
-      _timer = Timer.periodic(const Duration(seconds: 2), (_) {
+      _timer = Timer.periodic(const Duration(seconds: 3), (_) {
+        if (!mounted) return;
         setState(() {
           _index = (_index + 1) % widget.images.length;
         });
@@ -54,12 +57,45 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
     super.dispose();
   }
 
+  Widget _buildImage(String? path) {
+    // If path is null or empty, show shimmer
+    if (path == null || path.isEmpty) {
+      return const AppShimmer(width: double.infinity, height: 155);
+    }
+
+    final isNetwork = path.startsWith('http');
+
+    // For local assets, show them directly
+    if (!isNetwork) {
+      return Image.asset(path, fit: BoxFit.cover, width: double.infinity);
+    }
+
+    // For network images: Shimmer -> Image on success -> Fallback image on error
+    return CachedNetworkImage(
+      imageUrl: path,
+      fit: BoxFit.fitWidth,
+      width: double.infinity,
+      fadeInDuration: const Duration(milliseconds: 500),
+      fadeOutDuration: const Duration(milliseconds: 500),
+
+      // Show shimmer while loading
+      placeholder: (_, __) =>
+          const AppShimmer(width: double.infinity, height: 155),
+
+      // Show fallback image only on error
+      errorWidget: (_, __, ___) => Image.asset(
+        'assets/png/restaurant (2).png',
+        fit: BoxFit.cover,
+        width: double.infinity,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).viewInsets;
     final media = MediaQuery.of(context);
     final screenWidth = media.size.width;
-    // final bottomInset = media.padding.bottom;
 
     final isSmallPhone = screenWidth < 360;
     final isMediumPhone1 = screenWidth >= 360 && screenWidth < 400;
@@ -103,9 +139,9 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
                       alignment: Alignment.topLeft,
                       child: GestureDetector(
                         onTap: widget.onBack ?? () => Navigator.pop(context),
-                        child: CircleAvatar(
+                        child: const CircleAvatar(
                           backgroundColor: Color(0xffF2F3EA),
-                          child: SvgPicture.asset("assets/svg/back.svg"),
+                          child: Icon(Icons.arrow_back),
                         ),
                       ),
                     ),
@@ -114,7 +150,7 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
                     child: Text(
                       widget.title,
                       style: TextStyle(
-                        color: Color(0xFFB9E97A),
+                        color: const Color(0xFFB9E97A),
                         fontSize: 18.sp,
                         fontWeight: FontWeight.w600,
                         fontFamily: FontFamily.poppins,
@@ -144,16 +180,18 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
                       child: Stack(
                         children: [
                           AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 800),
-                            switchInCurve: Curves.easeInOut,
-                            switchOutCurve: Curves.easeInOut,
+                            duration: const Duration(milliseconds: 500),
                             child: ClipRRect(
-                              key: ValueKey(_index),
+                              key: ValueKey(
+                                widget.images.isNotEmpty
+                                    ? widget.images[_index]
+                                    : "empty",
+                              ),
                               borderRadius: BorderRadius.circular(20),
-                              child: Image.asset(
-                                widget.images[_index],
-                                fit: BoxFit.cover,
-                                width: double.infinity,
+                              child: _buildImage(
+                                widget.images.isNotEmpty
+                                    ? widget.images[_index]
+                                    : null,
                               ),
                             ),
                           ),
@@ -185,7 +223,6 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
 
           if (widget.bottomSheet != null)
             Positioned(
-              // top: -12,
               left: 0,
               right: 0,
               bottom: 0,
@@ -201,7 +238,7 @@ class _ProductDetailsScaffoldState extends State<ProductDetailsScaffold> {
                   borderRadius: BorderRadius.vertical(
                     top: Radius.circular(20.r),
                   ),
-                  boxShadow: [
+                  boxShadow: const [
                     BoxShadow(
                       color: Colors.black12,
                       blurRadius: 10,

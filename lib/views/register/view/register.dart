@@ -1,9 +1,11 @@
 import 'package:b2b_souq/gen/fonts.gen.dart';
 import 'package:b2b_souq/router.dart';
+import 'package:b2b_souq/views/register/controller/registrationcontroller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class RegisterScreen extends StatelessWidget {
@@ -11,6 +13,8 @@ class RegisterScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.find<RegisterController>();
+    final formKey = GlobalKey<FormState>();
     return Scaffold(
       backgroundColor: Color(0xffF4F6F5),
       resizeToAvoidBottomInset: false,
@@ -72,50 +76,104 @@ class RegisterScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 24),
-                          _InputField(
-                            label: 'Email/ Mobile',
-                            initialValue: 'alnoor.restaurant@gmail.com',
-                            obscure: false,
+                          Form(
+                            key: formKey,
+                            child: Column(
+                              children: [
+                                _InputField(
+                                  hint: 'Enter your email or phone',
+                                  label: 'Email / Mobile',
+                                  controller: controller.emailController,
+                                  obscure: false,
+                                  validator: (v) {
+                                    if (v == null || v.trim().isEmpty) {
+                                      return 'Email is required';
+                                    }
+                                    if (!GetUtils.isEmail(v.trim())) {
+                                      return 'Enter valid email';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                const SizedBox(height: 14),
+                                _InputField(
+                                  hint: 'Enter your password',
+                                  label: 'Password',
+                                  controller: controller.passwordController,
+                                  obscure: true,
+                                  validator: (v) {
+                                    if (v == null || v.isEmpty) {
+                                      return 'Password required';
+                                    }
+                                    if (v.length < 6) {
+                                      return 'Minimum 6 characters';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                                const SizedBox(height: 14),
+                                _InputField(
+                                  hint: 'Confirm your password',
+                                  label: 'Confirm Password',
+                                  controller:
+                                      controller.confirmPasswordController,
+                                  obscure: true,
+                                  validator: (v) {
+                                    if (v !=
+                                        controller.passwordController.text) {
+                                      return 'Passwords do not match';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                              ],
+                            ),
                           ),
-                          const SizedBox(height: 14),
-                          _InputField(
-                            label: 'Password',
-                            initialValue: 'password',
-                            obscure: true,
-                          ),
-                          const SizedBox(height: 14),
-                          _InputField(
-                            label: 'confirm Password',
-                            initialValue: 'confirm Password',
-                            obscure: true,
-                          ),
+
                           const SizedBox(height: 20),
                           SizedBox(
                             width: double.infinity,
                             height: 48,
-                            child: ElevatedButton.icon(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFFB9775A),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(5),
+                            child: Obx(() {
+                              return ElevatedButton.icon(
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: const Color(0xFFB9775A),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
                                 ),
-                              ),
-                              onPressed: () {},
-                              icon: SvgPicture.asset(
-                                "assets/svg/login2.svg",
-                                height: 20.h,
-                                width: 20.w,
-                              ),
-                              label: Text(
-                                'REGISTER',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w600,
-                                  fontFamily: FontFamily.poppins,
-                                  fontSize: 14.sp,
+                                onPressed: () {
+                                  FocusScope.of(context).unfocus();
+
+                                  if (!formKey.currentState!.validate()) {
+                                    return;
+                                  }
+
+                                  controller.register();
+                                },
+                                icon: controller.isLoading.value
+                                    ? SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          color: Colors.white,
+                                        ),
+                                      )
+                                    : SvgPicture.asset("assets/svg/login2.svg"),
+                                label: Text(
+                                  controller.isLoading.value
+                                      ? "Registering..."
+                                      : "REGISTER",
+                                  style: TextStyle(
+                                    fontSize: 14.sp,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w600,
+                                    fontFamily: FontFamily.poppins,
+                                  ),
                                 ),
-                              ),
-                            ),
+                              );
+                            }),
                           ),
                           SizedBox(height: 10.h),
                           Row(
@@ -184,48 +242,89 @@ class BottomCurveClipper extends CustomClipper<Path> {
   bool shouldReclip(CustomClipper<Path> oldClipper) => false;
 }
 
-class _InputField extends StatelessWidget {
+class _InputField extends StatefulWidget {
   final String label;
-  final String initialValue;
+  final String hint;
+  final TextEditingController controller;
   final bool obscure;
+  final String? Function(String?)? validator;
 
   const _InputField({
     required this.label,
-    required this.initialValue,
+    required this.hint,
+    required this.controller,
     required this.obscure,
+    this.validator,
   });
 
   @override
+  State<_InputField> createState() => _InputFieldState();
+}
+
+class _InputFieldState extends State<_InputField> {
+  late bool _obscureText;
+
+  @override
+  void initState() {
+    super.initState();
+    _obscureText = widget.obscure;
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final isPassword = widget.obscure;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label,
+          widget.label,
           style: TextStyle(
             fontSize: 12.sp,
-            color: Color(0xff5E7A7B),
+            color: const Color(0xff5E7A7B),
             fontWeight: FontWeight.w400,
             fontFamily: FontFamily.poppins,
           ),
         ),
         const SizedBox(height: 6),
         TextFormField(
-          cursorColor: Color(0xff5E7A7B),
-          initialValue: initialValue,
-          obscureText: obscure,
+          cursorColor: const Color(0xff5E7A7B),
+          controller: widget.controller,
+          obscureText: _obscureText,
+          validator: widget.validator,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
           style: TextStyle(
             fontSize: 12.sp,
             fontFamily: FontFamily.poppins,
-            color: Color(0xff5E7A7B),
+            color: const Color(0xff5E7A7B),
             fontWeight: FontWeight.w500,
           ),
           decoration: InputDecoration(
-            fillColor: Color(0xff5E7A7B),
+            hintText: widget.hint,
+            hintStyle: TextStyle(
+              fontSize: 12.sp,
+              fontFamily: FontFamily.poppins,
+              color: const Color(0xff5E7A7B).withValues(alpha: 0.5),
+              fontWeight: FontWeight.w500,
+            ),
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 12,
               vertical: 14,
             ),
+            suffixIcon: isPassword
+                ? IconButton(
+                    icon: Icon(
+                      _obscureText ? Icons.visibility_off : Icons.visibility,
+                      color: const Color(0xff5E7A7B),
+                      size: 16.h,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _obscureText = !_obscureText;
+                      });
+                    },
+                  )
+                : null,
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(5)),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(5),
