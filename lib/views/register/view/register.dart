@@ -7,6 +7,7 @@ import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
 
 class RegisterScreen extends StatelessWidget {
   const RegisterScreen({super.key});
@@ -153,11 +154,15 @@ class RegisterScreen extends StatelessWidget {
                                 },
                                 icon: controller.isLoading.value
                                     ? SizedBox(
-                                        width: 20,
-                                        height: 20,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                          color: Colors.white,
+                                        width: 18.w,
+                                        height: 18.h,
+                                        child: Transform.scale(
+                                          scale: 1.4,
+                                          child: Lottie.asset(
+                                            'assets/lottie/loading_gray.json',
+                                            repeat: true,
+                                            frameRate: FrameRate.max,
+                                          ),
                                         ),
                                       )
                                     : SvgPicture.asset("assets/svg/login2.svg"),

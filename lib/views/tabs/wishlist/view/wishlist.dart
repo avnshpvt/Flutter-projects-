@@ -3,6 +3,7 @@ import 'package:b2b_souq/widgets/productcard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 class WishlistScreen extends StatelessWidget {
   const WishlistScreen({super.key});
@@ -53,17 +54,26 @@ class WishlistScreen extends StatelessWidget {
       showBackButton: false,
       showBottomSheet: false,
       headerImage: 'assets/png/pattern.png',
-      body: MasonryGridView.count(
-        padding: EdgeInsets.zero,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        crossAxisCount: 3,
-        mainAxisSpacing: 48.h,
-        crossAxisSpacing: 8,
-        itemCount: items.length,
-        itemBuilder: (context, index) {
-          return items[index];
-        },
+      body: AnimationLimiter(
+        child: MasonryGridView.count(
+          padding: EdgeInsets.zero,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          crossAxisCount: 3,
+          mainAxisSpacing: 48.h,
+          crossAxisSpacing: 8,
+          itemCount: items.length,
+          itemBuilder: (context, index) {
+            return AnimationConfiguration.staggeredList(
+              position: index,
+              duration: const Duration(milliseconds: 270),
+              child: SlideAnimation(
+                horizontalOffset: 30,
+                child: FadeInAnimation(child: items[index]),
+              ),
+            );
+          },
+        ),
       ),
     );
   }

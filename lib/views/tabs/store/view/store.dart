@@ -5,6 +5,8 @@ import 'package:b2b_souq/widgets/customepage1.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+
 // import 'package:get/get_connect/http/src/utils/utils.dart';
 
 enum OrderStatus { all, ongoing, completed, cancelled }
@@ -48,15 +50,34 @@ class _StorehistoryState extends State<Storehistory> {
             SizedBox(height: 14.h),
             _SearchBar(onChanged: onSearch),
             SizedBox(height: 16.h),
-            if (selectedTab == OrderStatus.all ||
-                selectedTab == OrderStatus.completed)
-              if (matchesSearch('tomato potato al zayani'))
-                const _ProductOrderCard(),
-            SizedBox(height: 14.h),
-            if (selectedTab == OrderStatus.all ||
-                selectedTab == OrderStatus.ongoing)
-              if (matchesSearch('ac maintenance coolfix'))
-                const _ServiceOrderCard(),
+            AnimationLimiter(
+              key: ValueKey(
+                selectedTab,
+              ), 
+              child: Column(
+                children: AnimationConfiguration.toStaggeredList(
+                  duration: const Duration(milliseconds: 350),
+                  childAnimationBuilder: (widget) => SlideAnimation(
+                    horizontalOffset: 80.0,
+                    child: FadeInAnimation(child: widget),
+                  ),
+                  children: [
+                    if (selectedTab == OrderStatus.all ||
+                        selectedTab == OrderStatus.completed)
+                      if (matchesSearch('tomato potato al zayani'))
+                        const _ProductOrderCard(),
+
+                    SizedBox(height: 14.h),
+
+                    if (selectedTab == OrderStatus.all ||
+                        selectedTab == OrderStatus.ongoing)
+                      if (matchesSearch('ac maintenance coolfix'))
+                        const _ServiceOrderCard(),
+                  ],
+                ),
+              ),
+            ),
+
             SizedBox(height: 20.h),
           ],
         ),

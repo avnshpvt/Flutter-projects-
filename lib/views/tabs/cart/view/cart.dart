@@ -2,6 +2,7 @@ import 'package:b2b_souq/gen/fonts.gen.dart';
 import 'package:b2b_souq/widgets/customepage1.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
@@ -23,6 +24,7 @@ class CartScreen extends StatelessWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // ✅ NO ANIMATION HERE
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -45,122 +47,139 @@ class CartScreen extends StatelessWidget {
             ],
           ),
 
-          ListView.separated(
-            padding: EdgeInsets.only(top: 10.h),
-            shrinkWrap: true,
-            physics: const AlwaysScrollableScrollPhysics(),
-            itemCount: cartItems.length,
-            separatorBuilder: (_, __) =>
-                Divider(color: Colors.grey.shade300, thickness: 1),
-            itemBuilder: (context, index) {
-              final item = cartItems[index];
-              return CartItem(
-                name: item.name,
-                qty: item.qty,
-                price: item.price,
-                image: item.image,
-              );
-            },
-          ),
-
-          const SizedBox(height: 12),
-          Align(
-            alignment: Alignment.centerRight,
-            child: Text(
-              'Add more items',
-              style: TextStyle(
-                color: Color(0xFFB47A64),
-                fontFamily: FontFamily.poppins,
-                fontSize: 12.sp,
-              ),
-            ),
-          ),
-          const SizedBox(height: 40),
-
-          Stack(
-            alignment: Alignment.bottomCenter,
-            clipBehavior: Clip.none,
-            children: [
-              CustomPaint(
-                painter: DottedBorderPainter(
-                  color: const Color(0xFFB47A64),
-                  radius: 16.r,
-                  dashWidth: 6,
-                  dashSpace: 4,
-                  strokeWidth: 1.2,
+          AnimationLimiter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: AnimationConfiguration.toStaggeredList(
+                duration: const Duration(milliseconds: 350),
+                childAnimationBuilder: (widget) => SlideAnimation(
+                  horizontalOffset: 30,
+                  child: FadeInAnimation(child: widget),
                 ),
-                child: Container(
-                  width: double.infinity,
-                  padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 28.h),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFBE8C2),
-                    borderRadius: BorderRadius.circular(16),
+                children: [
+                  ListView.separated(
+                    padding: EdgeInsets.only(top: 10.h),
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: cartItems.length,
+                    separatorBuilder: (_, __) =>
+                        Divider(color: Colors.grey.shade300, thickness: 1),
+                    itemBuilder: (context, index) {
+                      final item = cartItems[index];
+                      return CartItem(
+                        name: item.name,
+                        qty: item.qty,
+                        price: item.price,
+                        image: item.image,
+                      );
+                    },
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 12.w,
-                              vertical: 6.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFB47A64),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Text(
-                              'Savings corner',
-                              style: TextStyle(
-                                fontFamily: FontFamily.poppins,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w500,
-                                fontSize: 14.sp,
-                              ),
-                            ),
-                          ),
-                          Text(
-                            'Offer ends in 00:24 Mins',
-                            style: TextStyle(
-                              fontFamily: FontFamily.poppins,
-                              fontSize: 12.sp,
-                              color: Color(0xFF6B4A3B),
-                            ),
-                          ),
-                        ],
+
+                  const SizedBox(height: 12),
+
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      'Add more items',
+                      style: TextStyle(
+                        color: Color(0xFFB47A64),
+                        fontFamily: FontFamily.poppins,
+                        fontSize: 12.sp,
                       ),
-                      const SizedBox(height: 14),
-                      const SavingRow('Onion', '30 Kg', 'BD 28.000'),
-                      const SavingRow('Tomato', '30 Kg', 'BD 32.000'),
-                      const SavingRow('Brinjal', '20 Kg', 'BD 24.000'),
+                    ),
+                  ),
+
+                  const SizedBox(height: 40),
+
+                  Stack(
+                    alignment: Alignment.bottomCenter,
+                    clipBehavior: Clip.none,
+                    children: [
+                      CustomPaint(
+                        painter: DottedBorderPainter(
+                          color: const Color(0xFFB47A64),
+                          radius: 16.r,
+                          dashWidth: 6,
+                          dashSpace: 4,
+                          strokeWidth: 1.2,
+                        ),
+                        child: Container(
+                          width: double.infinity,
+                          padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 28.h),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFBE8C2),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 12.w,
+                                      vertical: 6.h,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFB47A64),
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Text(
+                                      'Savings corner',
+                                      style: TextStyle(
+                                        fontFamily: FontFamily.poppins,
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 14.sp,
+                                      ),
+                                    ),
+                                  ),
+                                  Text(
+                                    'Offer ends in 00:24 Mins',
+                                    style: TextStyle(
+                                      fontFamily: FontFamily.poppins,
+                                      fontSize: 12.sp,
+                                      color: Color(0xFF6B4A3B),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 14),
+                              const SavingRow('Onion', '30 Kg', 'BD 28.000'),
+                              const SavingRow('Tomato', '30 Kg', 'BD 32.000'),
+                              const SavingRow('Brinjal', '20 Kg', 'BD 24.000'),
+                            ],
+                          ),
+                        ),
+                      ),
+
+                      // Positioned(
+                      //   bottom: -22,
+                      //   child: Container(
+                      //     height: 44,
+                      //     width: 44,
+                      //     decoration: BoxDecoration(
+                      //       color: Colors.white,
+                      //       shape: BoxShape.circle,
+                      //       border: Border.all(
+                      //         color: const Color(0xFFB47A64),
+                      //         width: 4,
+                      //       ),
+                      //     ),
+                      //     child: const Icon(
+                      //       Icons.add,
+                      //       color: Color(0xFFB47A64),
+                      //       size: 22,
+                      //     ),
+                      //   ),
+                      // ),
                     ],
                   ),
-                ),
+                ],
               ),
-
-              // Positioned(
-              //   bottom: -22,
-              //   child: Container(
-              //     height: 44,
-              //     width: 44,
-              //     decoration: BoxDecoration(
-              //       color: Colors.white,
-              //       shape: BoxShape.circle,
-              //       border: Border.all(
-              //         color: const Color(0xFFB47A64),
-              //         width: 4,
-              //       ),
-              //     ),
-              //     child: const Icon(
-              //       Icons.add,
-              //       color: Color(0xFFB47A64),
-              //       size: 22,
-              //     ),
-              //   ),
-              // ),
-            ],
+            ),
           ),
         ],
       ),

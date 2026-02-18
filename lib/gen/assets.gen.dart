@@ -130,6 +130,9 @@ class $AssetsSvgGen {
   /// File path: assets/svg/cart.svg
   String get cart => 'assets/svg/cart.svg';
 
+  /// File path: assets/svg/closekyro.svg
+  String get closekyro => 'assets/svg/closekyro.svg';
+
   /// File path: assets/svg/compare.svg
   String get compare => 'assets/svg/compare.svg';
 
@@ -166,6 +169,9 @@ class $AssetsSvgGen {
   /// File path: assets/svg/report.svg
   String get report => 'assets/svg/report.svg';
 
+  /// File path: assets/svg/save.svg
+  String get save => 'assets/svg/save.svg';
+
   /// File path: assets/svg/search2.svg
   String get search2 => 'assets/svg/search2.svg';
 
@@ -190,6 +196,7 @@ class $AssetsSvgGen {
     back,
     bag,
     cart,
+    closekyro,
     compare,
     edit2,
     fish,
@@ -202,6 +209,7 @@ class $AssetsSvgGen {
     profile,
     repeat,
     report,
+    save,
     search2,
     service,
     spices,

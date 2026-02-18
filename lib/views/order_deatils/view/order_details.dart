@@ -1,10 +1,11 @@
 import 'package:b2b_souq/gen/fonts.gen.dart';
-import 'package:b2b_souq/router.dart';
+// import 'package:b2b_souq/router.dart';
+import 'package:b2b_souq/widgets/checkout_progressbutton.dart';
 import 'package:b2b_souq/widgets/customepage2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
+// import 'package:go_router/go_router.dart';
 
 class OrderDetailsScreen extends StatelessWidget {
   const OrderDetailsScreen({super.key});
@@ -39,29 +40,7 @@ class OrderDetailsScreen extends StatelessWidget {
             ),
           ),
           SizedBox(width: 12.w),
-          Expanded(
-            child: ElevatedButton(
-              onPressed: () {
-                context.pushNamed(ordersuccessfulRoute);
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFB47A64),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10.r),
-                ),
-                padding: EdgeInsets.symmetric(vertical: 14.h),
-              ),
-              child: Text(
-                'CHECK OUT 28.000      ➝',
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontFamily: FontFamily.poppins,
-                  fontSize: 15.sp,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ),
+          Expanded(child: CheckoutProgressButton()),
         ],
       ),
       body: Column(
